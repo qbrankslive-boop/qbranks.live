@@ -88,15 +88,15 @@
       letter-spacing: -0.01em;
     }
     .popup-description {
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border-soft);
-        font-size: 12px;
-        color: var(--text-secondary);
-        line-height: 1.5;
-        font-style: italic;
-        }
-    
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
     .popup-stats {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -177,9 +177,7 @@
       overflow-y: auto;
       transition: opacity 0.2s, trans 0.2s;
     }
-    .control-panel.hidden {
-      display: none;
-    }
+    .control-panel.hidden { display: none; }
     .control-panel::-webkit-scrollbar { width: 4px; }
     .control-panel::-webkit-scrollbar-track { background: transparent; }
     .control-panel::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 4px; }
@@ -198,9 +196,7 @@
       color: var(--text-primary);
       letter-spacing: -0.02em;
     }
-    .panel-header h2 span {
-      color: var(--accent-blue);
-    }
+    .panel-header h2 span { color: var(--accent-blue); }
 
     .panel-body { padding: 12px 0 8px; }
 
@@ -821,16 +817,6 @@
     .adj-pill-value { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--accent-teal); }
 
     .pred-teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .pred-team-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-    .pred-team-label {
-      font-size: 10px; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 8px;
-    }
     .pred-result-main {
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
@@ -978,12 +964,6 @@
       letter-spacing: 0.08em;
       color: var(--accent-amber);
     }
-    .champ-modal-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400;
-      font-family: var(--font-mono);
-    }
 
     .champ-card {
       display: grid;
@@ -997,9 +977,7 @@
       background: rgba(245,158,11,0.55);
       flex-shrink: 0;
     }
-    .champ-card-body {
-      padding: 14px 18px;
-    }
+    .champ-card-body { padding: 14px 18px; }
     .champ-card-div {
       font-size: 9px;
       font-weight: 600;
@@ -1128,22 +1106,6 @@
       flex-direction: column;
       gap: 8px;
     }
-    .poll-submit-btn {
-      width: 100%;
-      padding: 9px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.03em;
-      font-family: var(--font-body);
-      transition: opacity 0.2s, transform 0.15s;
-    }
-    .poll-submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-    .poll-submit-btn:active { transform: translateY(0); }
     .poll-skip-btn {
       width: 100%;
       padding: 7px;
@@ -1157,14 +1119,6 @@
       transition: color 0.15s, border-color 0.15s;
     }
     .poll-skip-btn:hover { color: var(--text-secondary); border-color: var(--border-soft); }
-    .poll-msg {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      min-height: 16px;
-    }
-    .poll-msg.ok { color: var(--accent-green); }
-    .poll-msg.err { color: #ef4444; }
 
     /* ── POLL LEADERBOARD in sidebar ── */
     .poll-sidebar-header {
@@ -1386,7 +1340,7 @@
         <div class="champ-card-team">Russell (KY) A</div>
       </div>
     </div>
-    
+
     <div class="champ-card">
       <div class="champ-card-accent"></div>
       <div class="champ-card-body">
@@ -1404,21 +1358,20 @@
     </div>
 
     <div class="champ-card">
-        <div class="champ-card-accent"></div>
-        <div class="champ-card-body">
-          <div class="champ-card-div">HSNCT</div>
-          <div class="champ-card-team">Stevenson (IL) A</div>
-        </div>
+      <div class="champ-card-accent"></div>
+      <div class="champ-card-body">
+        <div class="champ-card-div">HSNCT</div>
+        <div class="champ-card-team">Stevenson (IL) A</div>
       </div>
+    </div>
 
     <div class="champ-card">
-        <div class="champ-card-accent"></div>
-        <div class="champ-card-body">
-          <div class="champ-card-div">PACE NSC</div>
-          <div class="champ-card-team">Lexington (MA) A</div>
-        </div>
+      <div class="champ-card-accent"></div>
+      <div class="champ-card-body">
+        <div class="champ-card-div">PACE NSC</div>
+        <div class="champ-card-team">Lexington (MA) A</div>
       </div>
-  
+    </div>
 
     <div class="champ-modal-footer">
       <button class="champ-close-btn" onclick="dismissChampAndOpenPoll()">
@@ -1677,8 +1630,8 @@
           <option value="">-- Select Set --</option>
         </select>
         <div class="set-adj-pills" id="calcSetAdjDisplay" style="display:none;">
-          <div class="adj-pill"><div class="adj-pill-label">P/G Adj</div><div class="adj-pill-value" id="calcPGAdj">—</div></div>
-          <div class="adj-pill"><div class="adj-pill-label">PPB Adj</div><div class="adj-pill-value" id="calcPPBAdj">—</div></div>
+          <div class="adj-pill"><div class="adj-pill-label">TU Adj (A_TU)</div><div class="adj-pill-value" id="calcPGAdj">—</div></div>
+          <div class="adj-pill"><div class="adj-pill-label">Bonus Adj (A_B)</div><div class="adj-pill-value" id="calcPPBAdj">—</div></div>
         </div>
       </div>
       <button class="calc-btn" onclick="runCalculator()">Calculate Score</button>
@@ -1699,7 +1652,7 @@
         <div>
           <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);margin-bottom:8px;">Team 1</div>
           <div class="pred-search-wrap">
-            <input type="text" id="predTeam1" class="calc-field" style="width:100%;padding:7px 10px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:var(--radius-sm);font-size:12px;font-family:var(--font-body);color:var(--text-primary);" placeholder="Team name…" oninput="handlePredSearch(1)" autocomplete="off">
+            <input type="text" id="predTeam1" style="width:100%;padding:7px 10px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:var(--radius-sm);font-size:12px;font-family:var(--font-body);color:var(--text-primary);" placeholder="Team name…" oninput="handlePredSearch(1)" autocomplete="off">
             <div id="predSug1" class="pred-suggestions hidden"></div>
           </div>
           <div style="margin-top:6px;">
@@ -1722,23 +1675,31 @@
 
       <div class="calc-field" style="margin-bottom:14px;">
         <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:5px;">Set / Tournament Adjustment</label>
-        
+
         <select id="predSetName" onchange="updatePredSetAdj()" style="width:100%;padding:7px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:var(--radius-sm);font-size:12px;color:var(--text-primary);margin-bottom:8px;">
           <option value="">-- Select Set --</option>
         </select>
-      
+
+        <div class="set-adj-pills" id="predSetAdjDisplay" style="display:none;margin-bottom:8px;">
+          <div class="adj-pill"><div class="adj-pill-label">Set TU Adj</div><div class="adj-pill-value" id="predPGAdj">—</div></div>
+          <div class="adj-pill"><div class="adj-pill-label">Set Bonus Adj</div><div class="adj-pill-value" id="predPPBAdj">—</div></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <div style="flex:1">
+            <label style="font-size:9px; color:var(--text-muted);">Manual TU Adj</label>
+            <input type="number" id="manualPGAdj" step="0.0001" placeholder="Auto from set" oninput="if(document.getElementById('predOutput').style.display!=='none') runPredictor();" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
+          </div>
+          <div style="flex:1">
+            <label style="font-size:9px; color:var(--text-muted);">Manual Bonus Adj</label>
+            <input type="number" id="manualPPBAdj" step="0.0001" placeholder="Auto from set" oninput="if(document.getElementById('predOutput').style.display!=='none') runPredictor();" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
+          </div>
+        </div>
+
         <div style="display: flex; gap: 8px;">
           <div style="flex:1">
-            <label style="font-size:9px; color:var(--text-muted);">Manual P/G Adj</label>
-            <input type="number" id="manualPGAdj" step="0.01" placeholder="0.00" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
-          </div>
-          <div style="flex:1">
-            <label style="font-size:9px; color:var(--text-muted);">Manual PPB Adj</label>
-            <input type="number" id="manualPPBAdj" step="0.01" placeholder="0.00" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
-          </div>
-          <div style="flex:1">
-            <label style="font-size:9px; color:var(--text-muted);">Std Dev (pts)</label>
-            <input type="number" id="predStdDev" step="0.01" min="0.01" value="126.73" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-blue-lt);font-size:12px;">
+            <label style="font-size:9px; color:var(--text-muted);">Standard Deviation (Pts)</label>
+            <input type="number" id="predStdDev" step="0.01" min="0.1" value="126.73" oninput="handleStdDevChange()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-blue-lt);font-size:12px;font-family:var(--font-mono);">
           </div>
         </div>
       </div>
@@ -1775,20 +1736,21 @@
             <div class="pred-stat-row"><span class="pred-stat-key">PPB</span><span class="pred-stat-val" id="predT2PPB">—</span></div>
           </div>
         </div>
-        <p class="calc-note" id="predStdDevNote" style="margin-top:10px;">Scores based on 20 tossup game. Std dev: ±126.73 pts.</p>
+        <p class="calc-note" id="predStdNote" style="margin-top:10px;">Scores based on 20 tossup game. Std dev: ±126.73 pts.</p>
       </div>
     </div>
 
     <!-- SET ADJUSTMENTS -->
     <div id="toolSetAdj" class="tool-panel">
-      <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Set difficulty adjustments. Higher = harder. Click a row to load it into the Calculator or Predictor.</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Set difficulty adjustments (autoupdating from <code>Set Key + Adj</code>). Higher = harder. Click a row to load it into the Calculator or Predictor.</p>
       <div class="adj-table-wrap">
         <table class="adj-table">
-          <thead><tr><th>Set Name</th><th>P/G Adj</th><th>PPB Adj</th></tr></thead>
+          <thead><tr><th>Set Name</th><th>TU Adj</th><th>Bonus Adj</th></tr></thead>
           <tbody id="adjTableBody"></tbody>
         </table>
       </div>
     </div>
+
     <div id="toolPoll" class="tool-panel">
       <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">
         Submit your top 10 HSNCT team rankings via Google Form. Results are tallied from all submissions and displayed in the Poll tab of the rankings panel.
@@ -1830,8 +1792,8 @@ let pollCurrentResponseIdx = 0;
 let pollPointsMap = {};
 let pollMentionsMap = {};
 
-// ── SET ADJUSTMENTS (Auto-updated from Google Sheets) ──
-const FALLBACK_SET_ADJUSTMENTS = [
+// ── FALLBACK SET ADJUSTMENTS (overwritten dynamically by Set Key + Adj) ──
+let SET_ADJUSTMENTS = [
   {set:'ORCUS',pg:0.0,ppb:3.058},
   {set:'MS-57',pg:0.2053,ppb:0.4884},
   {set:'MS-55',pg:0.2486,ppb:1.5619},
@@ -1863,7 +1825,6 @@ const FALLBACK_SET_ADJUSTMENTS = [
   {set:'Scarlet Houseknight',pg:6.3282,ppb:11.575},
   {set:'ARCADIA V',pg:7.00512,ppb:12.84328},
 ];
-let SET_ADJUSTMENTS = [...FALLBACK_SET_ADJUSTMENTS];
 let SET_ADJ_MAP = {};
 function rebuildSetAdjMap() {
   SET_ADJ_MAP = {};
@@ -1871,47 +1832,45 @@ function rebuildSetAdjMap() {
 }
 rebuildSetAdjMap();
 
-// ── PREDICTOR COEFFICIENTS (Auto-updated from Game Train Data cols N & O) ──
-const FALLBACK_PRED = {
-  tc_intercept: 1.55370903,
-  tc_score: 0.3098785768,
-  tc_opp: -0.1065890938,
-  tc_pg: -1.448889427,
-  pp_intercept: -0.01741133551,
-  pp_score: 0.007117831172,
-  pp_opp: -0.00022502194,
-  pp_pg: -0.05150718536,
-  ppb_intercept: 2.05109066,
-  ppb_score: 0.3835675344,
-  ppb_ppb: -1.136069682,
-  neg_intercept: 0.4636398436,
-  neg_score: 0.03492480815,
-  STD_DEV: 126.73
+// ── PREDICTOR MODEL WEIGHTS (autoupdating from Game Train Data Cols N & O) ──
+const DEFAULT_PRED_MODEL = {
+  tu: {
+    intercept: 1.55370903,
+    scoreWeight: 0.3098785768,
+    oppScoreWeight: -0.1065890938,
+    pgAdjWeight: -1.448889427
+  },
+  powerPct: {
+    intercept: -0.01741133551,
+    scoreWeight: 0.007117831172,
+    oppScoreWeight: -0.00022502194,
+    pgAdjWeight: -0.05150718536
+  },
+  ppb: {
+    intercept: 2.05109066,
+    scoreWeight: 0.3835675344,
+    ppbAdjWeight: -1.136069682
+  },
+  negs: {
+    intercept: 0.4636398436,
+    scoreWeight: 0.03492480815
+  }
 };
-let PRED = { ...FALLBACK_PRED };
+let PRED_MODEL = JSON.parse(JSON.stringify(DEFAULT_PRED_MODEL));
+const DEFAULT_STD_DEV = 126.73;
 
 // ── YEAR BACKENDS ──
-// 2026-2027 uses the live workbook 1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA.
-// 2025-2026 uses workbook 1_nV_vpoiH3Onl0Ops8-vyfBbGorgni_rqMYZ3oasLwk for Set Key + Adj and Game Train Data,
-// and the published workbook for map/rankings sheets (with static fallback for Accolades & State Ranks).
 const CURRENT_SHEET_ID = "1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA";
-const PREVIOUS_SHEET_ID = "1_nV_vpoiH3Onl0Ops8-vyfBbGorgni_rqMYZ3oasLwk";
 const PREVIOUS_PUBLISHED_ID = "2PACX-1vTka28WLhMKchQTATANnCeeZcN8f-_Sa8VtH7ldCC00xOjG9JeqtrpFZZ8k9lhuXHg2jkwMZnT_0a2s";
 
-const SHEET_BY_ID = (sheetId, sheetName) =>
-  `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
-
-const CURRENT_SHEET = (sheetName) => SHEET_BY_ID(CURRENT_SHEET_ID, sheetName);
-const PREVIOUS_LIVE_SHEET = (sheetName) => SHEET_BY_ID(PREVIOUS_SHEET_ID, sheetName);
+const CURRENT_SHEET = (sheetName) =>
+  `https://docs.google.com/spreadsheets/d/${CURRENT_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
 
 const CURRENT_GID = (gid) =>
   `https://docs.google.com/spreadsheets/d/${CURRENT_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
 
 const PREVIOUS_XLSX = `https://docs.google.com/spreadsheets/d/e/${PREVIOUS_PUBLISHED_ID}/pub?output=xlsx`;
 
-// Start downloading the previous-season workbook immediately, in parallel with
-// the normal 2026-2027 page load. The old implementation waited until the user
-// switched years, which meant the entire workbook had to download at that point.
 let previousWorkbookPromise = fetch(PREVIOUS_XLSX)
   .then(response => {
     if (!response.ok) throw new Error(`Previous-season workbook request failed (${response.status})`);
@@ -1919,8 +1878,6 @@ let previousWorkbookPromise = fetch(PREVIOUS_XLSX)
   })
   .then(buffer => XLSX.read(buffer, { type: 'array' }));
 
-// Once the workbook is parsed, keep each sheet's converted rows in memory so
-// switching years (or switching filters while on 2025-2026) does not reparse it.
 const previousSheetCache = new Map();
 
 async function loadPreviousWorkbook() {
@@ -1954,7 +1911,31 @@ async function loadPreviousSheet(sheetName) {
   return objects;
 }
 
-// Sheet names used by the current workbook. The previous workbook has the same format.
+function loadRawGrid(source) {
+  if (source.startsWith('previous-sheet:')) {
+    const sheetName = source.slice('previous-sheet:'.length);
+    return loadPreviousWorkbook().then(workbook => {
+      const actualName = workbook.SheetNames.find(
+        name => name.trim().toLowerCase() === sheetName.trim().toLowerCase()
+      );
+      if (!actualName) {
+        throw new Error(`Previous-season sheet "${sheetName}" was not found.`);
+      }
+      return XLSX.utils.sheet_to_json(workbook.Sheets[actualName], { header: 1, defval: '' });
+    });
+  }
+  return new Promise((resolve, reject) => {
+    Papa.parse(source, {
+      download: true,
+      header: false,
+      skipEmptyLines: false,
+      complete: (results) => resolve(results.data || []),
+      error: (err) => reject(err)
+    });
+  });
+}
+
+// Sheet names
 const LOCATION_SHEET_NAME = "Location Data";
 const OVERALL_SHEET_NAME = "Overall";
 const OVERALL_NAQT_SHEET_NAME = "Overall NAQT";
@@ -1968,8 +1949,10 @@ const MS_MACF_SHEET_NAME = "MS mACF";
 const SSNCT_TPE_SHEET_NAME = "SSNCT (TPE)";
 const SSNCT_VSS_SHEET_NAME = "SSNCT (VSS)";
 const SSNCT_OPEN_SHEET_NAME = "SSNCT (Open)";
+const SET_ADJ_SHEET_NAME = "Set Key + Adj";
+const ACCOLADES_SHEET_NAME = "Accolades";
+const GAME_TRAIN_SHEET_NAME = "Game Train Data";
 
-// Existing current-year URLs are kept exactly as they were for 2026-2027.
 const LOCATION_SHEET = CURRENT_SHEET(LOCATION_SHEET_NAME);
 const OVERALL_SHEET = CURRENT_GID(1322713749);
 const OVERALL_NAQT_SHEET = CURRENT_GID(81041869);
@@ -2018,88 +2001,90 @@ function isChampTeam(name) {
 }
 
 function getCircuitFullName(code) {
-    const map = {
-        'MA': 'Massachusetts', 'IL': 'Illinois', 'TX': 'Texas', 'GA': 'Georgia', 'CA': 'California',
-        'LA': 'Louisiana', 'MD': 'Maryland', 'IN': 'Indiana', 'NC': 'North Carolina', 'VA': 'Virginia',
-        'AL': 'Alabama', 'MN': 'Minnesota', 'NJ': 'New Jersey', 'MI': 'Michigan', 'MO': 'Missouri',
-        'PA': 'Pennsylvania', 'FL': 'Florida', 'OK': 'Oklahoma', 'NY': 'New York', 'OH': 'Ohio',
-        'WA': 'Washington', 'TN': 'Tennessee', 'KY': 'Kentucky', 'CT': 'Connecticut', 'NE': 'Nebraska',
-        'SC': 'South Carolina', 'DE': 'Delaware', 'CO': 'Colorado', 'ID': 'Idaho', 'AR': 'Arkansas',
-        'DC': 'District of Columbia', 'ME': 'Maine', 'NH': 'New Hampshire', 'MS': 'Mississippi',
-        'WV': 'West Virginia', 'ON': 'Ontario (Canada)', 'NM': 'New Mexico', 'WI': 'Wisconsin',
-        'CR': 'Costa Rica', 'AB': 'Alberta (Canada)', 'NV': 'Nevada',
-        'SGP': 'Singapore', 'THA': 'Thailand', 'IA': 'Iowa', 'BAN': 'Bangladesh', 'VT': 'Vermont',
-        'CHN': 'China', 'OR': 'Oregon', 'RI': 'Rhode Island', 'ROK': 'South Korea', 'South Korea': 'South Korea'
-    };
-    return map[code] || code;
+  const map = {
+    'MA': 'Massachusetts', 'IL': 'Illinois', 'TX': 'Texas', 'GA': 'Georgia', 'CA': 'California',
+    'LA': 'Louisiana', 'MD': 'Maryland', 'IN': 'Indiana', 'NC': 'North Carolina', 'VA': 'Virginia',
+    'AL': 'Alabama', 'MN': 'Minnesota', 'NJ': 'New Jersey', 'MI': 'Michigan', 'MO': 'Missouri',
+    'PA': 'Pennsylvania', 'FL': 'Florida', 'OK': 'Oklahoma', 'NY': 'New York', 'OH': 'Ohio',
+    'WA': 'Washington', 'TN': 'Tennessee', 'KY': 'Kentucky', 'CT': 'Connecticut', 'NE': 'Nebraska',
+    'SC': 'South Carolina', 'DE': 'Delaware', 'CO': 'Colorado', 'ID': 'Idaho', 'AR': 'Arkansas',
+    'DC': 'District of Columbia', 'ME': 'Maine', 'NH': 'New Hampshire', 'MS': 'Mississippi',
+    'WV': 'West Virginia', 'ON': 'Ontario (Canada)', 'NM': 'New Mexico', 'WI': 'Wisconsin',
+    'CR': 'Costa Rica', 'AB': 'Alberta (Canada)', 'NV': 'Nevada',
+    'SGP': 'Singapore', 'THA': 'Thailand', 'IA': 'Iowa', 'BAN': 'Bangladesh', 'VT': 'Vermont',
+    'CHN': 'China', 'OR': 'Oregon', 'RI': 'Rhode Island', 'ROK': 'South Korea', 'South Korea': 'South Korea'
+  };
+  return map[code] || code;
 }
 
-const STATIC_HS_CIRCUIT_DATA = [
-    { rank: 1, circuit: 'IL', strength: 27.30 },{ rank: 2, circuit: 'TX', strength: 26.65 },
-    { rank: 3, circuit: 'CA', strength: 23.52 },{ rank: 4, circuit: 'GA', strength: 23.16 },
-    { rank: 5, circuit: 'MA', strength: 21.77 },{ rank: 6, circuit: 'NC', strength: 20.60 },
-    { rank: 7, circuit: 'IN', strength: 20.04 },{ rank: 8, circuit: 'AL', strength: 19.07 },
-    { rank: 9, circuit: 'VA', strength: 18.59 },{ rank: 10, circuit: 'NY', strength: 18.47 },
-    { rank: 11, circuit: 'MD', strength: 18.24 },{ rank: 12, circuit: 'LA', strength: 18.21 },
-    { rank: 13, circuit: 'MN', strength: 18.13 },{ rank: 14, circuit: 'NJ', strength: 17.58 },
-    { rank: 15, circuit: 'PA', strength: 17.20 },{ rank: 16, circuit: 'WA', strength: 16.62 },
-    { rank: 17, circuit: 'OH', strength: 16.59 },{ rank: 18, circuit: 'MO', strength: 16.58 },
-    { rank: 19, circuit: 'TN', strength: 16.57 },{ rank: 20, circuit: 'MI', strength: 16.53 },
-    { rank: 21, circuit: 'FL', strength: 16.14 },{ rank: 22, circuit: 'OK', strength: 15.59 },
-    { rank: 23, circuit: 'KY', strength: 15.29 },{ rank: 24, circuit: 'AB', strength: 13.75 },
-    { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 'CT', strength: 12.80 },
-    { rank: 27, circuit: 'ID', strength: 12.64 },{ rank: 28, circuit: 'NH', strength: 12.50 },
-    { rank: 29, circuit: 'SGP', strength: 12.35 },{ rank: 30, circuit: 'ON', strength: 12.24 },
-    { rank: 31, circuit: 'SC', strength: 12.19 },{ rank: 32, circuit: 'NM', strength: 12.13 },
-    { rank: 33, circuit: 'NV', strength: 12.11 },{ rank: 34, circuit: 'WV', strength: 11.83 },
-    { rank: 35, circuit: 'CO', strength: 11.26 },{ rank: 36, circuit: 'NE', strength: 11.06 },
-    { rank: 37, circuit: 'ROK', strength: 11.05 },{ rank: 38, circuit: 'THA', strength: 10.34 },
-    { rank: 39, circuit: 'CR', strength: 10.26 },{ rank: 40, circuit: 'IA', strength: 10.20 },
-    { rank: 41, circuit: 'BAN', strength: 9.86 },{ rank: 42, circuit: 'VT', strength: 9.54 },
-    { rank: 43, circuit: 'DC', strength: 9.53 },{ rank: 44, circuit: 'WI', strength: 9.08 },
-    { rank: 45, circuit: 'ME', strength: 9.00 },{ rank: 46, circuit: 'MS', strength: 8.93 },
-    { rank: 47, circuit: 'AR', strength: 8.91 },{ rank: 48, circuit: 'CHN', strength: 8.62 }
+// Static fallback circuit data (updated dynamically from Accolades for current season)
+let hsCircuitData = [
+  { rank: 1, circuit: 'IL', strength: 27.30 },{ rank: 2, circuit: 'TX', strength: 26.65 },
+  { rank: 3, circuit: 'CA', strength: 23.52 },{ rank: 4, circuit: 'GA', strength: 23.16 },
+  { rank: 5, circuit: 'MA', strength: 21.77 },{ rank: 6, circuit: 'NC', strength: 20.60 },
+  { rank: 7, circuit: 'IN', strength: 20.04 },{ rank: 8, circuit: 'AL', strength: 19.07 },
+  { rank: 9, circuit: 'VA', strength: 18.59 },{ rank: 10, circuit: 'NY', strength: 18.47 },
+  { rank: 11, circuit: 'MD', strength: 18.24 },{ rank: 12, circuit: 'LA', strength: 18.21 },
+  { rank: 13, circuit: 'MN', strength: 18.13 },{ rank: 14, circuit: 'NJ', strength: 17.58 },
+  { rank: 15, circuit: 'PA', strength: 17.20 },{ rank: 16, circuit: 'WA', strength: 16.62 },
+  { rank: 17, circuit: 'OH', strength: 16.59 },{ rank: 18, circuit: 'MO', strength: 16.58 },
+  { rank: 19, circuit: 'TN', strength: 16.57 },{ rank: 20, circuit: 'MI', strength: 16.53 },
+  { rank: 21, circuit: 'FL', strength: 16.14 },{ rank: 22, circuit: 'OK', strength: 15.59 },
+  { rank: 23, circuit: 'KY', strength: 15.29 },{ rank: 24, circuit: 'AB', strength: 13.75 },
+  { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 'CT', strength: 12.80 },
+  { rank: 27, circuit: 'ID', strength: 12.64 },{ rank: 28, circuit: 'NH', strength: 12.50 },
+  { rank: 29, circuit: 'SGP', strength: 12.35 },{ rank: 30, circuit: 12.24 },
+  { rank: 31, circuit: 'SC', strength: 12.19 },{ rank: 32, circuit: 'NM', strength: 12.13 },
+  { rank: 33, circuit: 'NV', strength: 12.11 },{ rank: 34, circuit: 'WV', strength: 11.83 },
+  { rank: 35, circuit: 'CO', strength: 11.26 },{ rank: 36, circuit: 'NE', strength: 11.06 },
+  { rank: 37, circuit: 'ROK', strength: 11.05 },{ rank: 38, circuit: 'THA', strength: 10.34 },
+  { rank: 39, circuit: 'CR', strength: 10.26 },{ rank: 40, circuit: 'IA', strength: 10.20 },
+  { rank: 41, circuit: 'BAN', strength: 9.86 },{ rank: 42, circuit: 'VT', strength: 9.54 },
+  { rank: 43, circuit: 'DC', strength: 9.53 },{ rank: 44, circuit: 'WI', strength: 9.08 },
+  { rank: 45, circuit: 'ME', strength: 9.00 },{ rank: 46, circuit: 'MS', strength: 8.93 },
+  { rank: 47, circuit: 'AR', strength: 8.91 },{ rank: 48, circuit: 'CHN', strength: 8.62 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
 
-const STATIC_MS_CIRCUIT_DATA = [
-    { rank: 1, circuit: 'TX', strength: 21.24 },{ rank: 2, circuit: 'CA', strength: 18.30 },
-    { rank: 3, circuit: 'GA', strength: 17.40 },{ rank: 4, circuit: 'NY', strength: 12.72 },
-    { rank: 5, circuit: 'NC', strength: 12.39 },{ rank: 6, circuit: 'NJ', strength: 12.34 },
-    { rank: 7, circuit: 'VA', strength: 11.73 },{ rank: 8, circuit: 'CT', strength: 11.27 },
-    { rank: 9, circuit: 'IN', strength: 10.95 },{ rank: 10, circuit: 'WA', strength: 10.67 },
-    { rank: 11, circuit: 'IL', strength: 10.62 },{ rank: 12, circuit: 'MI', strength: 10.47 },
-    { rank: 13, circuit: 'MD', strength: 10.37 },{ rank: 14, circuit: 'NV', strength: 10.07 },
-    { rank: 15, circuit: 'MA', strength: 10.05 },{ rank: 16, circuit: 'ROK', strength: 10.04 },
-    { rank: 17, circuit: 'TN', strength: 9.78 },{ rank: 18, circuit: 'FL', strength: 9.62 },
-    { rank: 19, circuit: 'AL', strength: 9.28 },{ rank: 20, circuit: 'OK', strength: 9.01 },
-    { rank: 21, circuit: 'MN', strength: 8.85 },{ rank: 22, circuit: 'KY', strength: 8.76 },
-    { rank: 23, circuit: 'PA', strength: 8.71 },{ rank: 24, circuit: 'MO', strength: 8.54 },
-    { rank: 25, circuit: 'OH', strength: 8.52 },{ rank: 26, circuit: 'DC', strength: 8.41 },
-    { rank: 27, circuit: 'SC', strength: 8.41 },{ rank: 28, circuit: 'DE', strength: 8.38 },
-    { rank: 29, circuit: 'WI', strength: 8.21 },{ rank: 30, circuit: 'LA', strength: 8.13 },
-    { rank: 31, circuit: 'IA', strength: 8.08 },{ rank: 32, circuit: 'MS', strength: 7.25 },
-    { rank: 33, circuit: 'VT', strength: 7.06 },{ rank: 34, circuit: 'OR', strength: 6.85 },
-    { rank: 35, circuit: 'AR', strength: 6.61 },{ rank: 36, circuit: 'RI', strength: 5.38 }
+let msCircuitData = [
+  { rank: 1, circuit: 'TX', strength: 21.24 },{ rank: 2, circuit: 'CA', strength: 18.30 },
+  { rank: 3, circuit: 'GA', strength: 17.40 },{ rank: 4, circuit: 'NY', strength: 12.72 },
+  { rank: 5, circuit: 'NC', strength: 12.39 },{ rank: 6, circuit: 'NJ', strength: 12.34 },
+  { rank: 7, circuit: 'VA', strength: 11.73 },{ rank: 8, circuit: 'CT', strength: 11.27 },
+  { rank: 9, circuit: 'IN', strength: 10.95 },{ rank: 10, circuit: 'WA', strength: 10.67 },
+  { rank: 11, circuit: 'IL', strength: 10.62 },{ rank: 12, circuit: 'MI', strength: 10.47 },
+  { rank: 13, circuit: 'MD', strength: 10.37 },{ rank: 14, circuit: 'NV', strength: 10.07 },
+  { rank: 15, circuit: 'MA', strength: 10.05 },{ rank: 16, circuit: 'ROK', strength: 10.04 },
+  { rank: 17, circuit: 'TN', strength: 9.78 },{ rank: 18, circuit: 'FL', strength: 9.62 },
+  { rank: 19, circuit: 'AL', strength: 9.28 },{ rank: 20, circuit: 'OK', strength: 9.01 },
+  { rank: 21, circuit: 'MN', strength: 8.85 },{ rank: 22, circuit: 'KY', strength: 8.76 },
+  { rank: 23, circuit: 'PA', strength: 8.71 },{ rank: 24, circuit: 'MO', strength: 8.54 },
+  { rank: 25, circuit: 'OH', strength: 8.52 },{ rank: 26, circuit: 'DC', strength: 8.41 },
+  { rank: 27, circuit: 'SC', strength: 8.41 },{ rank: 28, circuit: 'DE', strength: 8.38 },
+  { rank: 29, circuit: 'WI', strength: 8.21 },{ rank: 30, circuit: 'LA', strength: 8.13 },
+  { rank: 31, circuit: 'IA', strength: 8.08 },{ rank: 32, circuit: 7.25 },
+  { rank: 33, circuit: 'VT', strength: 7.06 },{ rank: 34, circuit: 'OR', strength: 6.85 },
+  { rank: 35, circuit: 'AR', strength: 6.61 },{ rank: 36, circuit: 'RI', strength: 5.38 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
 
-const STATIC_ACCOLADES_DATA = [
-    { title: "Best Team", detail: "Lexington (MA) A)" },
-    { title: "Best Team on NAQT", detail: "Lexington (MA) A" },
-    { title: "Best Team on mACF", detail: "Lexington (MA) A" },
-    { title: "Best MS Team", detail: "St. Mark's School of Texas Middle (TX) A" },
-    { title: "Best MS Team on NAQT", detail: "St. Mark's School of Texas Middle (TX) A" },
-    { title: "Best MS Team on mACF", detail: "Riverwatch Middle (GA) A" },
-    { title: "Best ES Team", detail: "Sinnott Elementary (CA) A"},
-    { title: "Best HS Circuit", detail: "Illinois" },
-    { title: "Best MS Circuit", detail: "Texas" },
-    { title: "Best HS Rivalry", detail: "Moravian Academy (PA) A vs. Great Valley (PA) A" },
-    { title: "Best MS Rivalry", detail: "Quest Academy Middle (IL) B vs. Aptakisic Middle (IL) A" },
-    { title: "Best Performance", detail: "Lexington (MA) A, SCT-2026-DII"},
-    { title: "Best MS Performance", detail: "St. Mark's School of Texas Middle (TX) A, IS-245A"},
-    { title: "2026 SSNCT Open Champion", detail: "Park Tudor (IN) A" },
-    { title: "2026 SSNCT Traditional Public Schools Champion", detail: "Russell (KY) A" },
-    { title: "2026 SSNCT Very Small Schools Champion", detail: "New Berlin (IL) A" },
+let accoladesData = [
+  { title: "Best Team", detail: "Lexington (MA) A" },
+  { title: "Best Team on NAQT", detail: "Lexington (MA) A" },
+  { title: "Best Team on mACF", detail: "Lexington (MA) A" },
+  { title: "Best MS Team", detail: "St. Mark's School of Texas Middle (TX) A" },
+  { title: "Best MS Team on NAQT", detail: "St. Mark's School of Texas Middle (TX) A" },
+  { title: "Best MS Team on mACF", detail: "Riverwatch Middle (GA) A" },
+  { title: "Best ES Team", detail: "Sinnott Elementary (CA) A"},
+  { title: "Best HS Circuit", detail: "Illinois" },
+  { title: "Best MS Circuit", detail: "Texas" },
+  { title: "Best HS Rivalry", detail: "Moravian Academy (PA) A vs. Great Valley (PA) A" },
+  { title: "Best MS Rivalry", detail: "Quest Academy Middle (IL) B vs. Aptakisic Middle (IL) A" },
+  { title: "Best Performance", detail: "Lexington (MA) A, SCT-2026-DII"},
+  { title: "Best MS Performance", detail: "St. Mark's School of Texas Middle (TX) A, IS-245A"},
+  { title: "2026 SSNCT Open Champion", detail: "Park Tudor (IN) A" },
+  { title: "2026 SSNCT Traditional Public Schools Champion", detail: "Russell (KY) A" },
+  { title: "2026 SSNCT Very Small Schools Champion", detail: "New Berlin (IL) A" },
 ];
+
 const CARTO_BASEMAP_API_KEY = 'cb1_3lcr_1_e55767427fca9f141f64fbd2';
 
 let map;
@@ -2114,24 +2099,35 @@ const nearbyTeamsPanel = document.getElementById('overlapPopover');
 const hoverTooltip = document.getElementById('hoverTooltip');
 let calcRowCount = 0;
 
-window.addEventListener('load', function() {
+window.addEventListener('load', async function() {
   map = L.map('map').setView([39, -95], 4);
   currentTileLayer = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_BASEMAP_API_KEY)}`, {
     maxZoom: 18,
     attribution: '© OpenStreetMap contributors, © CARTO'
   }).addTo(map);
   markerLayerGroup.addTo(map);
-  loadData();
-  loadDynamicConfigs();
+
+  renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
+  renderCircuitRankings(msCircuitData, 'msCircuitRankings');
+  renderAccolades(accoladesData, 'accoladesList');
+
   map.on('popupopen', handlePopupOpen);
   map.on('popupclose', hideNearbyTeamsPanel);
   map.on('zoomend', function() { updateSizes(); });
+
   const initialYear = document.getElementById('yearSelector')?.value || '2026-2027';
   const champOverlay = document.getElementById('champOverlay');
   if (champOverlay) champOverlay.classList.toggle('visible', initialYear === '2025-2026');
+
   populateSetDropdowns();
   renderAdjTable();
   initCalcRows();
+
+  await Promise.all([
+    loadData(),
+    syncAccoladesAndStateRanks(),
+    syncToolsDataForYear()
+  ]);
 });
 
 function createTileLayer(isDark) {
@@ -2162,6 +2158,212 @@ function loadCSV(url) {
       error: (err) => reject(err)
     });
   });
+}
+
+// ── #1 AUTO-UPDATING SET ADJUSTMENTS ("Set Key + Adj" cols A, C, D) ──
+async function syncSetAdjustmentsForYear() {
+  const isPrevious = getYear() === '2025-2026';
+  const primarySource = isPrevious ? PREVIOUS_SHEET(SET_ADJ_SHEET_NAME) : CURRENT_SHEET(SET_ADJ_SHEET_NAME);
+
+  let grid = null;
+  try {
+    grid = await loadRawGrid(primarySource);
+  } catch (err) {
+    if (isPrevious) {
+      grid = await loadRawGrid(CURRENT_SHEET(SET_ADJ_SHEET_NAME));
+    } else {
+      throw err;
+    }
+  }
+
+  if (!Array.isArray(grid) || grid.length < 2) return;
+
+  const parsed = [];
+  const seenSets = new Set();
+
+  // Start at row index 1 (row 2 in sheet) and iterate dynamically through all rows
+  for (let r = 1; r < grid.length; r++) {
+    const row = grid[r];
+    if (!row) continue;
+    const setName = String(row[0] ?? '').trim();
+    const pgVal = parseFloat(String(row[2] ?? '').trim());
+    const ppbVal = parseFloat(String(row[3] ?? '').trim());
+
+    if (!setName || setName.toLowerCase() === 'set') continue;
+    if (isNaN(pgVal) && isNaN(ppbVal)) continue;
+    if (seenSets.has(setName)) continue;
+
+    seenSets.add(setName);
+    parsed.push({
+      set: setName,
+      pg: isNaN(pgVal) ? 0 : pgVal,
+      ppb: isNaN(ppbVal) ? 0 : ppbVal
+    });
+  }
+
+  if (parsed.length > 0) {
+    SET_ADJUSTMENTS = parsed;
+    rebuildSetAdjMap();
+    populateSetDropdowns();
+    renderAdjTable();
+  }
+}
+
+// ── #2 AUTO-UPDATING ACCOLADES & STATE RANKS ("Accolades", unbounded rows) ──
+async function syncAccoladesAndStateRanks() {
+  // Per requirement #4: #2 stays static as currently found in the website when 2025-2026 is selected
+  if (getYear() === '2025-2026') {
+    renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
+    renderCircuitRankings(msCircuitData, 'msCircuitRankings');
+    renderAccolades(accoladesData, 'accoladesList');
+    return;
+  }
+
+  try {
+    const grid = await loadRawGrid(CURRENT_SHEET(ACCOLADES_SHEET_NAME));
+    if (!Array.isArray(grid) || grid.length < 2) return;
+
+    const newHS = [];
+    const newMS = [];
+    const newAccolades = [];
+
+    for (let r = 1; r < grid.length; r++) {
+      const row = grid[r];
+      if (!row) continue;
+
+      // HS State Ranks: Col A (0) = Rank, Col B (1) = State/Region, Col C (2) = Strength
+      const hsRankRaw = String(row[0] ?? '').trim();
+      const hsStateRaw = String(row[1] ?? '').trim();
+      const hsStrength = parseFloat(String(row[2] ?? '').trim());
+      if (hsStateRaw && !isNaN(hsStrength)) {
+        const parsedRank = parseInt(hsRankRaw, 10);
+        newHS.push({
+          rank: !isNaN(parsedRank) ? parsedRank : newHS.length + 1,
+          circuit: getCircuitFullName(hsStateRaw),
+          strength: hsStrength
+        });
+      }
+
+      // MS State Ranks: Col E (4) = Rank, Col F (5) = State/Region, Col G (6) = Strength
+      const msRankRaw = String(row[4] ?? '').trim();
+      const msStateRaw = String(row[5] ?? '').trim();
+      const msStrength = parseFloat(String(row[6] ?? '').trim());
+      if (msStateRaw && !isNaN(msStrength)) {
+        const parsedRank = parseInt(msRankRaw, 10);
+        newMS.push({
+          rank: !isNaN(parsedRank) ? parsedRank : newMS.length + 1,
+          circuit: getCircuitFullName(msStateRaw),
+          strength: msStrength
+        });
+      }
+
+      // Accolades pairs: label in Col I (8), value in Col L (11) (with fallback to Col J/K if shifted)
+      const accTitle = String(row[8] ?? '').trim();
+      const accDetail = String(row[11] ?? row[10] ?? row[9] ?? '').trim();
+      if (accTitle && accDetail) {
+        newAccolades.push({
+          title: accTitle,
+          detail: accDetail
+        });
+      }
+    }
+
+    if (newHS.length > 0) {
+      hsCircuitData = newHS;
+      renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
+    }
+    if (newMS.length > 0) {
+      msCircuitData = newMS;
+      renderCircuitRankings(msCircuitData, 'msCircuitRankings');
+    }
+    if (newAccolades.length > 0) {
+      accoladesData = newAccolades;
+      renderAccolades(accoladesData, 'accoladesList');
+    }
+  } catch (err) {
+    console.warn('Could not sync Accolades sheet dynamically, using current list:', err);
+  }
+}
+
+// ── #3 AUTO-UPDATING GAME PREDICTOR COEFFICIENTS ("Game Train Data" cols N & O) ──
+async function syncGameTrainDataForYear() {
+  const isPrevious = getYear() === '2025-2026';
+  const primarySource = isPrevious ? PREVIOUS_SHEET(GAME_TRAIN_SHEET_NAME) : CURRENT_SHEET(GAME_TRAIN_SHEET_NAME);
+
+  let grid = null;
+  try {
+    grid = await loadRawGrid(primarySource);
+  } catch (err) {
+    if (isPrevious) {
+      grid = await loadRawGrid(CURRENT_SHEET(GAME_TRAIN_SHEET_NAME));
+    } else {
+      throw err;
+    }
+  }
+
+  if (!Array.isArray(grid) || grid.length < 2) return;
+
+  const updated = JSON.parse(JSON.stringify(DEFAULT_PRED_MODEL));
+  let currentSection = 'tu';
+
+  for (let r = 1; r < grid.length; r++) {
+    const row = grid[r];
+    if (!row) continue;
+
+    const varName = String(row[13] ?? '').trim(); // Col N
+    const coeffVal = parseFloat(String(row[14] ?? '').trim()); // Col O
+    const lowerVar = varName.toLowerCase();
+
+    if (!varName) continue;
+
+    // Detect section headers in Col N
+    if (lowerVar.includes('tossups converted') || lowerVar.includes('tu conv')) {
+      currentSection = 'tu';
+      continue;
+    }
+    if (lowerVar.includes('power percent') || lowerVar.includes('p%') || lowerVar.includes('power rate')) {
+      currentSection = 'powerPct';
+      continue;
+    }
+    if (lowerVar.includes('ppb algorithm') || lowerVar === 'ppb') {
+      currentSection = 'ppb';
+      continue;
+    }
+    if (lowerVar.includes('negs algorithm') || lowerVar === 'negs') {
+      currentSection = 'negs';
+      continue;
+    }
+
+    if (isNaN(coeffVal)) continue;
+
+    if (currentSection === 'tu') {
+      if (lowerVar.includes('intercept')) updated.tu.intercept = coeffVal;
+      else if (lowerVar.includes('opp') && lowerVar.includes('score')) updated.tu.oppScoreWeight = coeffVal;
+      else if (lowerVar.includes('score')) updated.tu.scoreWeight = coeffVal;
+      else if (lowerVar.includes('adj') || lowerVar.includes('p/g') || lowerVar.includes('pg')) updated.tu.pgAdjWeight = coeffVal;
+    } else if (currentSection === 'powerPct') {
+      if (lowerVar.includes('intercept')) updated.powerPct.intercept = coeffVal;
+      else if (lowerVar.includes('opp') && lowerVar.includes('score')) updated.powerPct.oppScoreWeight = coeffVal;
+      else if (lowerVar.includes('score')) updated.powerPct.scoreWeight = coeffVal;
+      else if (lowerVar.includes('adj') || lowerVar.includes('p/g') || lowerVar.includes('pg')) updated.powerPct.pgAdjWeight = coeffVal;
+    } else if (currentSection === 'ppb') {
+      if (lowerVar.includes('intercept')) updated.ppb.intercept = coeffVal;
+      else if (lowerVar.includes('score')) updated.ppb.scoreWeight = coeffVal;
+      else if (lowerVar.includes('adj') || lowerVar.includes('ppb')) updated.ppb.ppbAdjWeight = coeffVal;
+    } else if (currentSection === 'negs') {
+      if (lowerVar.includes('intercept')) updated.negs.intercept = coeffVal;
+      else if (lowerVar.includes('score')) updated.negs.scoreWeight = coeffVal;
+    }
+  }
+
+  PRED_MODEL = updated;
+}
+
+async function syncToolsDataForYear() {
+  await Promise.all([
+    syncSetAdjustmentsForYear(),
+    syncGameTrainDataForYear()
+  ]);
 }
 
 function normalize(str) {
@@ -2222,7 +2424,6 @@ function getOverallURL() {
 function handleYearChange() {
   const overlay = document.getElementById('champOverlay');
   if (overlay) overlay.classList.toggle('visible', getYear() === '2025-2026');
-  loadDynamicConfigs();
   refreshData();
 }
 
@@ -2232,7 +2433,11 @@ function handleSetToggle() { refreshData(); }
 async function refreshData() {
   clearData();
   document.getElementById('loading').classList.remove('hidden');
-  await loadData();
+  await Promise.all([
+    loadData(),
+    syncAccoladesAndStateRanks(),
+    syncToolsDataForYear()
+  ]);
 }
 
 async function loadData() {
@@ -2261,9 +2466,9 @@ async function loadData() {
       SSNCT_URLS.includes(overallUrl) ||
       getYear() === '2025-2026'
     );
-    
+
     let teamColumnName, rankColumnName, scoreColumnName, bestSetColumnName, bestTournColumnName;
-    
+
     if (isOverallType) {
       const firstRow = scoreData[0];
       const keys = Object.keys(firstRow);
@@ -2281,70 +2486,70 @@ async function loadData() {
       bestSetColumnName = keys[4];
       bestTournColumnName = keys[5];
     }
-    
+
     const locationMap = {};
     for (const row of locData) {
-        const name = (row["Team Name"] || row["Team"] || row["Name"] || '').trim();
-        if (name) locationMap[name] = row;
+      const name = (row["Team Name"] || row["Team"] || row["Name"] || '').trim();
+      if (name) locationMap[name] = row;
     }
-    
+
     let teamsMissingLocation = [];
     let tempStateCodes = new Set();
 
     for (const scoreRow of cleanedScoreData) {
-        const name = String(scoreRow[teamColumnName] || '').trim();
-        if (!name) continue;
+      const name = String(scoreRow[teamColumnName] || '').trim();
+      if (!name) continue;
 
-        let teamRow = locationMap[name];
-        
-        if (!teamRow) {
-            const normalizedName = normalize(name);
-            for (const locName in locationMap) {
-                if (normalize(locName) === normalizedName) {
-                    teamRow = locationMap[locName];
-                    break;
-                }
-            }
-        }
-        
-        if (!teamRow) {
-            teamsMissingLocation.push(name);
-            continue;
-        }
-        
-        const lat = parseFloat(teamRow["Latitude (N∘)"] || teamRow["Latitude"] || teamRow["Lat"]);
-        const lon = parseFloat(teamRow["Longitude (W∘ or E∘)"] || teamRow["Longitude"] || teamRow["Lon"]);
-        const scoreVal = parseFloat(scoreRow[scoreColumnName]);
-        const rankVal = scoreRow[rankColumnName] || '';
+      let teamRow = locationMap[name];
 
-        if (isNaN(lat) || isNaN(lon) || isNaN(scoreVal)) continue;
-        
-        const team = {
-            name,
-            lat,
-            lon,
-            score: scoreVal,
-            rank: rankVal,
-            location: teamRow["State/Region Context"] || teamRow["State"] || teamRow["Location"] || '',
-            rawScoreRow: scoreRow,
-            bestSetCol: bestSetColumnName,
-            bestTournCol: bestTournColumnName,
-            stateCode: null,
-            circleRef: null
-        };
-
-        const nameMatch = team.name.match(/\(([A-Z]{2})\)\s*[A-Za-z]?$/);
-        if (nameMatch) {
-            team.stateCode = nameMatch[1];
-        } else if (team.location && team.location.length === 2 && team.location.toUpperCase() === team.location) {
-            team.stateCode = team.location;
+      if (!teamRow) {
+        const normalizedName = normalize(name);
+        for (const locName in locationMap) {
+          if (normalize(locName) === normalizedName) {
+            teamRow = locationMap[locName];
+            break;
+          }
         }
-        
-        if (team.stateCode) {
-            tempStateCodes.add(team.stateCode);
-        }
+      }
 
-        allTeams.push(team);
+      if (!teamRow) {
+        teamsMissingLocation.push(name);
+        continue;
+      }
+
+      const lat = parseFloat(teamRow["Latitude (N∘)"] || teamRow["Latitude"] || teamRow["Lat"]);
+      const lon = parseFloat(teamRow["Longitude (W∘ or E∘)"] || teamRow["Longitude"] || teamRow["Lon"]);
+      const scoreVal = parseFloat(scoreRow[scoreColumnName]);
+      const rankVal = scoreRow[rankColumnName] || '';
+
+      if (isNaN(lat) || isNaN(lon) || isNaN(scoreVal)) continue;
+
+      const team = {
+        name,
+        lat,
+        lon,
+        score: scoreVal,
+        rank: rankVal,
+        location: teamRow["State/Region Context"] || teamRow["State"] || teamRow["Location"] || '',
+        rawScoreRow: scoreRow,
+        bestSetCol: bestSetColumnName,
+        bestTournCol: bestTournColumnName,
+        stateCode: null,
+        circleRef: null
+      };
+
+      const nameMatch = team.name.match(/\(([A-Z]{2})\)\s*[A-Za-z]?$/);
+      if (nameMatch) {
+        team.stateCode = nameMatch[1];
+      } else if (team.location && team.location.length === 2 && team.location.toUpperCase() === team.location) {
+        team.stateCode = team.location;
+      }
+
+      if (team.stateCode) {
+        tempStateCodes.add(team.stateCode);
+      }
+
+      allTeams.push(team);
     }
 
     teamsMissingLocationGlobal = teamsMissingLocation;
@@ -2368,40 +2573,40 @@ async function loadData() {
         .bindPopup(popupHTML);
 
       circle.on('mouseover', function(e) {
-          if (!map.hasLayer(e.target._popup) || !e.target.isPopupOpen()) {
-              showHoverTooltip(t.name, e.originalEvent.clientX, e.originalEvent.clientY);
-              e.target.setStyle({ weight: 4 });
-          }
+        if (!map.hasLayer(e.target._popup) || !e.target.isPopupOpen()) {
+          showHoverTooltip(t.name, e.originalEvent.clientX, e.originalEvent.clientY);
+          e.target.setStyle({ weight: 4 });
+        }
       });
 
       circle.on('mouseout', function(e) {
-          hideHoverTooltip();
-          e.target.setStyle({ weight: isChampTeam(t.name) ? 3 : 2 });
+        hideHoverTooltip();
+        e.target.setStyle({ weight: isChampTeam(t.name) ? 3 : 2 });
       });
-      
+
       t.circleRef = circle;
       circles.push({ circle, name: t.name, score: t.score, rank: t.rank, lat: t.lat, lon: t.lon, raw: t.rawScoreRow, stateCode: t.stateCode });
     }
 
     renderOverallRankings(allTeams);
-    
+
     const avgScore = allTeams.reduce((a,b) => a + (b.score||0), 0) / Math.max(allTeams.length,1);
     let statsHTML = `
       <strong>${allTeams.length}</strong> teams loaded<br>
       Top score: <strong>${(maxScoreLocal||0).toFixed(1)}</strong><br>
       Avg score: <strong>${avgScore.toFixed(1)}</strong>
     `;
-    
+
     if (teamsMissingLocationGlobal.length > 0) {
-        const missingListHTML = teamsMissingLocationGlobal.map(name => `<li>${name}</li>`).join('');
-        statsHTML += `<br>
-            <span style="color: #f59e0b; font-weight: 600;">${teamsMissingLocationGlobal.length} missing location</span>
-            <ul class="missing-teams-list">
-                ${missingListHTML}
-            </ul>
-        `;
+      const missingListHTML = teamsMissingLocationGlobal.map(name => `<li>${name}</li>`).join('');
+      statsHTML += `<br>
+        <span style="color: #f59e0b; font-weight: 600;">${teamsMissingLocationGlobal.length} missing location</span>
+        <ul class="missing-teams-list">
+          ${missingListHTML}
+        </ul>
+      `;
     }
-    
+
     document.getElementById('statsSummary').innerHTML = statsHTML;
     document.getElementById('loading').classList.add('hidden');
     updateMapVisibility();
@@ -2413,81 +2618,81 @@ async function loadData() {
 }
 
 function showHoverTooltip(teamName, x, y) {
-    hoverTooltip.innerHTML = teamName;
-    hoverTooltip.style.left = `${x + 14}px`;
-    hoverTooltip.style.top = `${y + 14}px`;
-    hoverTooltip.style.opacity = '1';
+  hoverTooltip.innerHTML = teamName;
+  hoverTooltip.style.left = `${x + 14}px`;
+  hoverTooltip.style.top = `${y + 14}px`;
+  hoverTooltip.style.opacity = '1';
 }
 
 function hideHoverTooltip() {
-    hoverTooltip.style.opacity = '0';
+  hoverTooltip.style.opacity = '0';
 }
 
 function getNearbyTeams(lat, lon, excludeName, radiusKm = 50) {
-    const centerLatLng = L.latLng(lat, lon);
-    const nearby = [];
-    allTeams.forEach(team => {
-        if (team.name === excludeName || !team.circleRef || !markerLayerGroup.hasLayer(team.circleRef)) return;
-        const distanceMeters = map.distance(centerLatLng, L.latLng(team.lat, team.lon));
-        const distanceKm = distanceMeters / 1000;
-        if (distanceKm <= radiusKm) nearby.push({ ...team, distance: distanceKm });
-    });
-    return nearby.sort((a, b) => a.distance - b.distance);
+  const centerLatLng = L.latLng(lat, lon);
+  const nearby = [];
+  allTeams.forEach(team => {
+    if (team.name === excludeName || !team.circleRef || !markerLayerGroup.hasLayer(team.circleRef)) return;
+    const distanceMeters = map.distance(centerLatLng, L.latLng(team.lat, team.lon));
+    const distanceKm = distanceMeters / 1000;
+    if (distanceKm <= radiusKm) nearby.push({ ...team, distance: distanceKm });
+  });
+  return nearby.sort((a, b) => a.distance - b.distance);
 }
 
 function showNearbyTeamsPanel(team) {
-    const panel = nearbyTeamsPanel;
-    const nearby = getNearbyTeams(team.lat, team.lon, team.name, 50);
-    if (nearby.length === 0) { hideNearbyTeamsPanel(); return; }
-    let content = `<h4>Nearby teams (50 km)</h4>`;
-    nearby.forEach(nearbyTeam => {
-        const rankText = nearbyTeam.rank ? `#${nearbyTeam.rank}` : '';
-        const distanceText = nearbyTeam.distance.toFixed(1) + ' km';
-        const nameText = nearbyTeam.name.replace(/'/g, "\\'");
-        content += `<div class="popover-item" onclick="zoomToTeamAndOpenPopup(${nearbyTeam.lat}, ${nearbyTeam.lon}, '${nameText}')"><span class="rank">${rankText}</span>${nearbyTeam.name}<span style="margin-left:auto; color:var(--text-muted); font-size:11px; font-family:var(--font-mono);">${distanceText}</span></div>`;
-    });
-    panel.innerHTML = content;
-    panel.classList.remove('hidden');
-    setTimeout(() => {
-        const popup = document.querySelector('.leaflet-popup');
-        if (popup) {
-            const popupRect = popup.getBoundingClientRect();
-            const mapRect = map.getContainer().getBoundingClientRect();
-            let panelLeft = popupRect.right + 10 - mapRect.left;
-            let panelTop = popupRect.top - mapRect.top;
-            const panelWidth = panel.offsetWidth;
-            const panelHeight = panel.offsetHeight;
-            if (panelLeft + panelWidth > mapRect.width - 20) {
-                panelLeft = popupRect.left - panelWidth - 10 - mapRect.left;
-                if (panelLeft < 10) panelLeft = 10;
-            } else if (panelLeft < 10) { panelLeft = 10; }
-            if (panelTop + panelHeight > mapRect.height - 20) panelTop = mapRect.height - panelHeight - 20;
-            if (panelTop < 20) panelTop = 20;
-            panel.style.left = `${panelLeft}px`;
-            panel.style.top = `${panelTop}px`;
-            panel.style.transform = 'none';
-        }
-    }, 50);
+  const panel = nearbyTeamsPanel;
+  const nearby = getNearbyTeams(team.lat, team.lon, team.name, 50);
+  if (nearby.length === 0) { hideNearbyTeamsPanel(); return; }
+  let content = `<h4>Nearby teams (50 km)</h4>`;
+  nearby.forEach(nearbyTeam => {
+    const rankText = nearbyTeam.rank ? `#${nearbyTeam.rank}` : '';
+    const distanceText = nearbyTeam.distance.toFixed(1) + ' km';
+    const nameText = nearbyTeam.name.replace(/'/g, "\\'");
+    content += `<div class="popover-item" onclick="zoomToTeamAndOpenPopup(${nearbyTeam.lat}, ${nearbyTeam.lon}, '${nameText}')"><span class="rank">${rankText}</span>${nearbyTeam.name}<span style="margin-left:auto; color:var(--text-muted); font-size:11px; font-family:var(--font-mono);">${distanceText}</span></div>`;
+  });
+  panel.innerHTML = content;
+  panel.classList.remove('hidden');
+  setTimeout(() => {
+    const popup = document.querySelector('.leaflet-popup');
+    if (popup) {
+      const popupRect = popup.getBoundingClientRect();
+      const mapRect = map.getContainer().getBoundingClientRect();
+      let panelLeft = popupRect.right + 10 - mapRect.left;
+      let panelTop = popupRect.top - mapRect.top;
+      const panelWidth = panel.offsetWidth;
+      const panelHeight = panel.offsetHeight;
+      if (panelLeft + panelWidth > mapRect.width - 20) {
+        panelLeft = popupRect.left - panelWidth - 10 - mapRect.left;
+        if (panelLeft < 10) panelLeft = 10;
+      } else if (panelLeft < 10) { panelLeft = 10; }
+      if (panelTop + panelHeight > mapRect.height - 20) panelTop = mapRect.height - panelHeight - 20;
+      if (panelTop < 20) panelTop = 20;
+      panel.style.left = `${panelLeft}px`;
+      panel.style.top = `${panelTop}px`;
+      panel.style.transform = 'none';
+    }
+  }, 50);
 }
 
 function handlePopupOpen(e) {
-    hideHoverTooltip();
-    const circle = e.popup._source;
-    if (circle && circle.options.pane === 'overlayPane') {
-        const latLng = circle.getLatLng();
-        const team = allTeams.find(t => t.lat === latLng.lat && t.lon === latLng.lng && t.circleRef === circle);
-        if (team) showNearbyTeamsPanel(team);
-    }
+  hideHoverTooltip();
+  const circle = e.popup._source;
+  if (circle && circle.options.pane === 'overlayPane') {
+    const latLng = circle.getLatLng();
+    const team = allTeams.find(t => t.lat === latLng.lat && t.lon === latLng.lng && t.circleRef === circle);
+    if (team) showNearbyTeamsPanel(team);
+  }
 }
 
 function hideNearbyTeamsPanel() {
-    nearbyTeamsPanel.classList.add('hidden');
-    nearbyTeamsPanel.innerHTML = '';
+  nearbyTeamsPanel.classList.add('hidden');
+  nearbyTeamsPanel.innerHTML = '';
 }
 
 function zoomToTeamAndOpenPopup(lat, lon, teamName) {
-    hideNearbyTeamsPanel();
-    zoomToTeam(lat, lon, teamName);
+  hideNearbyTeamsPanel();
+  zoomToTeam(lat, lon, teamName);
 }
 
 function applyChampGold() {
@@ -2506,329 +2711,328 @@ function applyChampGold() {
 }
 
 function renderOverallRankings(teamsToShow) {
-    const sorted = [...teamsToShow].sort((a,b) => {
-      const ra = parseInt(a.rank) || 9999999;
-      const rb = parseInt(b.rank) || 9999999;
-      return ra - rb;
-    });
-    const topRankingsHTML = sorted.map((team) => {
-      const safeName = team.name.replace(/'/g, "\\'");
-      return `<div class="ranking-item" data-team-rank="${team.rank}" data-team-name="${safeName}" onclick="zoomToTeam(${team.lat}, ${team.lon}, '${safeName}')"><span class="ranking-number">#${team.rank}</span><span class="ranking-team">${team.name}</span><span class="ranking-score">${team.score.toFixed(1)}</span></div>`;
-    }).join('');
-    document.getElementById('topRankings').innerHTML = topRankingsHTML;
-    document.querySelector('#overallRankingsContent h3').textContent = 'Overall team rankings';
-    applyChampGold();
+  const sorted = [...teamsToShow].sort((a,b) => {
+    const ra = parseInt(a.rank) || 9999999;
+    const rb = parseInt(b.rank) || 9999999;
+    return ra - rb;
+  });
+  const topRankingsHTML = sorted.map((team) => {
+    const safeName = team.name.replace(/'/g, "\\'");
+    return `<div class="ranking-item" data-team-rank="${team.rank}" data-team-name="${safeName}" onclick="zoomToTeam(${team.lat}, ${team.lon}, '${safeName}')"><span class="ranking-number">#${team.rank}</span><span class="ranking-team">${team.name}</span><span class="ranking-score">${team.score.toFixed(1)}</span></div>`;
+  }).join('');
+  document.getElementById('topRankings').innerHTML = topRankingsHTML;
+  document.querySelector('#overallRankingsContent h3').textContent = 'Overall team rankings';
+  applyChampGold();
 }
 
 function populateStateFilter() {
-    const select = document.getElementById('stateFilter');
-    select.innerHTML = '<option value="">All states</option>';
-    const sortedCodes = Array.from(uniqueStateCodes).sort();
-    sortedCodes.forEach(code => {
-        const option = document.createElement('option');
-        option.value = code;
-        option.textContent = `${code} — ${getCircuitFullName(code)}`;
-        select.appendChild(option);
-    });
+  const select = document.getElementById('stateFilter');
+  select.innerHTML = '<option value="">All states</option>';
+  const sortedCodes = Array.from(uniqueStateCodes).sort();
+  sortedCodes.forEach(code => {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = `${code} — ${getCircuitFullName(code)}`;
+    select.appendChild(option);
+  });
 }
 
 function handleStateFilter() { updateMapVisibility(); }
 
 function renderCircuitRankings(data, targetId) {
-    let tableHTML = `<table class="circuit-table"><thead><tr><th>#</th><th>Circuit</th><th style="text-align:right;">Strength</th></tr></thead><tbody>`;
-    data.forEach(row => {
-        tableHTML += `<tr><td>${row.rank}</td><td>${row.circuit}</td><td style="text-align:right;">${row.strength.toFixed(2)}</td></tr>`;
-    });
-    tableHTML += `</tbody></table>`;
-    document.getElementById(targetId).innerHTML = tableHTML;
+  let tableHTML = `<table class="circuit-table"><thead><tr><th>#</th><th>Circuit</th><th style="text-align:right;">Strength</th></tr></thead><tbody>`;
+  data.forEach(row => {
+    tableHTML += `<tr><td>${row.rank}</td><td>${row.circuit}</td><td style="text-align:right;">${row.strength.toFixed(2)}</td></tr>`;
+  });
+  tableHTML += `</tbody></table>`;
+  document.getElementById(targetId).innerHTML = tableHTML;
 }
 
 function renderAccolades(data, targetId) {
-    const listHTML = data.map(item => `<div class="accolade-item"><span class="accolade-title">${item.title}</span><span class="accolade-detail">${item.detail}</span></div>`).join('');
-    document.getElementById(targetId).innerHTML = listHTML;
+  const listHTML = data.map(item => `<div class="accolade-item"><span class="accolade-title">${item.title}</span><span class="accolade-detail">${item.detail}</span></div>`).join('');
+  document.getElementById(targetId).innerHTML = listHTML;
 }
 
 function switchRankingView(view) {
-    document.getElementById('overallRankingsContent').classList.add('hidden');
-    document.getElementById('hsCircuitRankingsContent').classList.add('hidden');
-    document.getElementById('msCircuitRankingsContent').classList.add('hidden');
-    document.getElementById('accoladesContent').classList.add('hidden');
-    document.getElementById('hsnctPollContent').classList.add('hidden');
+  document.getElementById('overallRankingsContent').classList.add('hidden');
+  document.getElementById('hsCircuitRankingsContent').classList.add('hidden');
+  document.getElementById('msCircuitRankingsContent').classList.add('hidden');
+  document.getElementById('accoladesContent').classList.add('hidden');
+  document.getElementById('hsnctPollContent').classList.add('hidden');
 
-    if (view === 'overall') {
-      document.getElementById('overallRankingsContent').classList.remove('hidden');
-      updateMapVisibility();
-    } else if (view === 'hs_circuit') {
-      document.getElementById('hsCircuitRankingsContent').classList.remove('hidden');
-    } else if (view === 'ms_circuit') {
-      document.getElementById('msCircuitRankingsContent').classList.remove('hidden');
-    } else if (view === 'accolades') {
-      document.getElementById('accoladesContent').classList.remove('hidden');
-    } else if (view === 'hsnct_poll') {
-      document.getElementById('hsnctPollContent').classList.remove('hidden');
-      loadPollResults();
-    }
+  if (view === 'overall') {
+    document.getElementById('overallRankingsContent').classList.remove('hidden');
+    updateMapVisibility();
+  } else if (view === 'hs_circuit') {
+    document.getElementById('hsCircuitRankingsContent').classList.remove('hidden');
+  } else if (view === 'ms_circuit') {
+    document.getElementById('msCircuitRankingsContent').classList.remove('hidden');
+  } else if (view === 'accolades') {
+    document.getElementById('accoladesContent').classList.remove('hidden');
+  } else if (view === 'hsnct_poll') {
+    document.getElementById('hsnctPollContent').classList.remove('hidden');
+    loadPollResults();
+  }
 }
 
 const teamDescriptions = {
-    "Thomas Jefferson Science & Tech (VA) A": "2003, 2004, 2005, and 2008 HSNCT Champions",
-    "Barrington (IL) A": "2021, 2023, and 2024 HSNCT Champions",
-    "Detroit Catholic Central (MI) A": "1999, 2001, and 2022 HSNCT Champions",
-    "Hunter (NY) A": "2016, 2017, 2019 HSNCT Champions",
-    "LASA (TX) A": "2013 and 2014 HSNCT Champions",
-    "Maggie Walker (VA) A": "2007 and 2010 HSNCT Champions",
-    "State College (PA) A": "2000 and 2011 HSNCT Champions",
-    "Arcadia (CA) A": "2015 HSNCT Champions",
-    "Beavercreek (OH) A": "2019 HSNCT Champions",
-    "Bellarmine College Prep (CA) A": "2012 HSNCT Champions",
-    "Livingston (NJ) A": "2025 HSNCT Champions",
-    "Plano West (TX) A": "2018 HSNCT Champions",
-    "Richard Montgomery (MD) A": "2006 HSNCT Champions",
-    "St. John's (TX) A": "2002 HSNCT Champions",
-    "Wilmington Charter (DE) A": "2009 HSNCT Champions",
-    "Aptakisic Middle (IL) A": "2017 MSNCT Champions",
-    "Barrington Middle-Station A Middle (IL) A": "2013 MSNCT Champions",
-    "Hunter Middle (NY) A": "2016, 2017, and 2019 MSNCT Champions",
-    "Longfellow Middle (VA) A": "2022 MSNCT Champions",
-    "Middlesex Middle (CT) A": "2016 MSNCT Champions",
-    "River Trail Middle (GA) A": "2024 MSNCT Champions",
-    "Smith Middle (NC) A": "2025 MSNCT Champions",
-    "Churchill Middle (CA) A": "2021 MSNCT Champions",
-    "St. Mark's School of Texas (TX) A": "2017, 2021, 2022, 2024, and 2025 SSNCT Open Division Champions",
-    "Glasgow (KY) A": "2017, 2018, 2019, and 2022 SSNCT Traditional Public Schools Division Champions",
-    "Danville (PA) A": "2005, 2006, and 2007 Small School Title",
-    "Fair Grove (MO) A": "2023 SSNCT Traditional Public Schools and Very Small Schools Divisions Champions",
-    "Ottawa Hills (OH) A": "2009 Small School Title. 2018 SSNCT Traditional Public Schools Division Champions",
-    "Russell (KY) A": "2008 Small School Title. 2026 SSNCT Traditional Public Schools Division Champions",
-    "Westmont (IL) A": "2021 SSNCT Traditioanl Public Schools and Very Small Schools Divisions Champions",
-    "BASIS McLean (VA) A": "2023 SSNCT Open Division Champions",
-    "Beachwood (OH) A": "2022 Small School Title",
-    "Camp Hill (PA) A": "2017 SSNCT Very Small Schools Division Champions",
-    "Hallsville (MO) A": "2014 SSNCT Champions",
-    "Hastings (NY) A": "2024 SSNCT Traditional Public Schools Division Champions",
-    "Garfield (OH) A": "2022 SSNCT Very Small Schools Division Champions",
-    "Macomb (IL) A": "2013 Small School Title",
-    "Morris (OK) A": "2025 SSNCT Very Small Schools Division Champions",
-    "New Berlin (IL) A": "2026 SSNCT Very Small Schools Division Champions",
-    "Park Tudor (IN) A": "2026 SSNCT Open Division Champions",
-    "Miami Valley (OH) A": "2019 SSNCT Open Division Champions",
-    "South Range (OH) A": "2010 Small School Title",
-    "Early College at Guilford (NC) A": "2018 SSNCT Open Division Champions",
-    "West Point (AL) A": "2025 SSNCT Traditional Public Schools Division Champions",
-    "St. Mark's School of Texas Middle (TX) A": "2026 MSNCT Champions",
+  "Thomas Jefferson Science & Tech (VA) A": "2003, 2004, 2005, and 2008 HSNCT Champions",
+  "Barrington (IL) A": "2021, 2023, and 2024 HSNCT Champions",
+  "Detroit Catholic Central (MI) A": "1999, 2001, and 2022 HSNCT Champions",
+  "Hunter (NY) A": "2016, 2017, 2019 HSNCT Champions",
+  "LASA (TX) A": "2013 and 2014 HSNCT Champions",
+  "Maggie Walker (VA) A": "2007 and 2010 HSNCT Champions",
+  "State College (PA) A": "2000 and 2011 HSNCT Champions",
+  "Arcadia (CA) A": "2015 HSNCT Champions",
+  "Beavercreek (OH) A": "2019 HSNCT Champions",
+  "Bellarmine College Prep (CA) A": "2012 HSNCT Champions",
+  "Livingston (NJ) A": "2025 HSNCT Champions",
+  "Plano West (TX) A": "2018 HSNCT Champions",
+  "Richard Montgomery (MD) A": "2006 HSNCT Champions",
+  "St. John's (TX) A": "2002 HSNCT Champions",
+  "Wilmington Charter (DE) A": "2009 HSNCT Champions",
+  "Aptakisic Middle (IL) A": "2017 MSNCT Champions",
+  "Barrington Middle-Station A Middle (IL) A": "2013 MSNCT Champions",
+  "Hunter Middle (NY) A": "2016, 2017, and 2019 MSNCT Champions",
+  "Longfellow Middle (VA) A": "2022 MSNCT Champions",
+  "Middlesex Middle (CT) A": "2016 MSNCT Champions",
+  "River Trail Middle (GA) A": "2024 MSNCT Champions",
+  "Smith Middle (NC) A": "2025 MSNCT Champions",
+  "Churchill Middle (CA) A": "2021 MSNCT Champions",
+  "St. Mark's School of Texas (TX) A": "2017, 2021, 2022, 2024, and 2025 SSNCT Open Division Champions",
+  "Glasgow (KY) A": "2017, 2018, 2019, and 2022 SSNCT Traditional Public Schools Division Champions",
+  "Danville (PA) A": "2005, 2006, and 2007 Small School Title",
+  "Fair Grove (MO) A": "2023 SSNCT Traditional Public Schools and Very Small Schools Divisions Champions",
+  "Ottawa Hills (OH) A": "2009 Small School Title. 2018 SSNCT Traditional Public Schools Division Champions",
+  "Russell (KY) A": "2008 Small School Title. 2026 SSNCT Traditional Public Schools Division Champions",
+  "Westmont (IL) A": "2021 SSNCT Traditioanl Public Schools and Very Small Schools Divisions Champions",
+  "BASIS McLean (VA) A": "2023 SSNCT Open Division Champions",
+  "Beachwood (OH) A": "2022 Small School Title",
+  "Camp Hill (PA) A": "2017 SSNCT Very Small Schools Division Champions",
+  "Hallsville (MO) A": "2014 SSNCT Champions",
+  "Hastings (NY) A": "2024 SSNCT Traditional Public Schools Division Champions",
+  "Garfield (OH) A": "2022 SSNCT Very Small Schools Division Champions",
+  "Macomb (IL) A": "2013 Small School Title",
+  "Morris (OK) A": "2025 SSNCT Very Small Schools Division Champions",
+  "New Berlin (IL) A": "2026 SSNCT Very Small Schools Division Champions",
+  "Park Tudor (IN) A": "2026 SSNCT Open Division Champions",
+  "Miami Valley (OH) A": "2019 SSNCT Open Division Champions",
+  "South Range (OH) A": "2010 Small School Title",
+  "Early College at Guilford (NC) A": "2018 SSNCT Open Division Champions",
+  "West Point (AL) A": "2025 SSNCT Traditional Public Schools Division Champions",
+  "St. Mark's School of Texas Middle (TX) A": "2026 MSNCT Champions",
 };
 
 function makePopupHTML(teamObj) {
-    const row = teamObj.rawScoreRow || {};
-    const bestSetCol = teamObj.bestSetCol;
-    const bestSetVal = bestSetCol ? (row[bestSetCol] || '') : (row['Best Set'] || row['Set'] || '');
-    const rankText = teamObj.rank || '';
-    
-    const descriptionText = teamDescriptions[teamObj.name] || "";
-    const descriptionHTML = descriptionText 
-        ? `<div class="popup-description">${descriptionText}</div>` 
-        : "";
+  const row = teamObj.rawScoreRow || {};
+  const bestSetCol = teamObj.bestSetCol;
+  const bestSetVal = bestSetCol ? (row[bestSetCol] || '') : (row['Best Set'] || row['Set'] || '');
+  const rankText = teamObj.rank || '';
 
-    let stateRankHTML = '';
-    if (teamObj.stateRank && teamObj.stateCode) {
-        stateRankHTML = `<span class="popup-label">State rank</span><span class="popup-value">#${teamObj.stateRank} (${getCircuitFullName(teamObj.stateCode)})</span>`;
-    }
-    const safeNameForJS = teamObj.name.replace(/'/g, "\\'");
-    
-    const popup = `
-    <div class="popup-inner">
-      <div class="popup-title">${teamObj.name}</div>
-      <div class="popup-stats">
-         <span class="popup-label">Score</span><span class="popup-value"><span class="score-badge">${teamObj.score.toFixed(1)}</span></span>
-         <span class="popup-label">Global rank</span><span class="popup-value"><span class="rank-badge">${rankText ? '#' + rankText : '—'}</span></span>
-         ${stateRankHTML}
-         <span class="popup-label">Location</span><span class="popup-value">${teamObj.location || '—'}</span>
-         <span class="popup-label">Best set</span><span class="popup-value">${bestSetVal || '—'}</span>
-      </div>
-      ${descriptionHTML}
-      <button class="popup-predict-btn" onclick="loadTeamInPredictor('${safeNameForJS}', ${teamObj.score})">Predict matchup</button>
-    </div>`;
-    return popup;
+  const descriptionText = teamDescriptions[teamObj.name] || "";
+  const descriptionHTML = descriptionText
+    ? `<div class="popup-description">${descriptionText}</div>`
+    : "";
+
+  let stateRankHTML = '';
+  if (teamObj.stateRank && teamObj.stateCode) {
+    stateRankHTML = `<span class="popup-label">State rank</span><span class="popup-value">#${teamObj.stateRank} (${getCircuitFullName(teamObj.stateCode)})</span>`;
+  }
+  const safeNameForJS = teamObj.name.replace(/'/g, "\\'");
+
+  return `
+  <div class="popup-inner">
+    <div class="popup-title">${teamObj.name}</div>
+    <div class="popup-stats">
+      <span class="popup-label">Score</span><span class="popup-value"><span class="score-badge">${teamObj.score.toFixed(1)}</span></span>
+      <span class="popup-label">Global rank</span><span class="popup-value"><span class="rank-badge">${rankText ? '#' + rankText : '—'}</span></span>
+      ${stateRankHTML}
+      <span class="popup-label">Location</span><span class="popup-value">${teamObj.location || '—'}</span>
+      <span class="popup-label">Best set</span><span class="popup-value">${bestSetVal || '—'}</span>
+    </div>
+    ${descriptionHTML}
+    <button class="popup-predict-btn" onclick="loadTeamInPredictor('${safeNameForJS}', ${teamObj.score})">Predict matchup</button>
+  </div>`;
 }
 
 function computeRadius(score, maxScore) {
-    const mode = document.getElementById('sizeMode')?.value || 'score';
-    const zoom = map ? map.getZoom() : 4;
-    const zoomScale = Math.pow(1.5, 4 - zoom);
-    let base;
-    if (mode === 'uniform') {
-        base = 10000;
-    } else {
-        base = 3000 + ((score / (maxScore || 1)) * 50000);
-    }
-    return base * radiusMultiplier * zoomScale;
+  const mode = document.getElementById('sizeMode')?.value || 'score';
+  const zoom = map ? map.getZoom() : 4;
+  const zoomScale = Math.pow(1.5, 4 - zoom);
+  let base;
+  if (mode === 'uniform') {
+    base = 10000;
+  } else {
+    base = 3000 + ((score / (maxScore || 1)) * 50000);
+  }
+  return base * radiusMultiplier * zoomScale;
 }
 
 function updateSizes() {
-    if (!allTeams.length) return;
-    const maxScore = Math.max(...allTeams.map(t=>t.score||0), 0);
-    circles.forEach(c => { c.circle.setRadius(computeRadius(c.score, maxScore)); });
+  if (!allTeams.length) return;
+  const maxScore = Math.max(...allTeams.map(t=>t.score||0), 0);
+  circles.forEach(c => { c.circle.setRadius(computeRadius(c.score, maxScore)); });
 }
 
 function handleRadiusSlider() {
-    const v = parseFloat(document.getElementById('radiusSlider').value);
-    radiusMultiplier = v;
-    document.getElementById('radiusVal').innerText = v.toFixed(1) + '×';
-    updateSizes();
+  const v = parseFloat(document.getElementById('radiusSlider').value);
+  radiusMultiplier = v;
+  document.getElementById('radiusVal').innerText = v.toFixed(1) + '×';
+  updateSizes();
 }
 
 function randomColor() {
-    const colors = ['#3b82f6','#8b5cf6','#ec4899','#f59e0b','#10b981','#06b6d4','#6366f1','#f43f5e','#14b8a6','#a855f7'];
-    return colors[Math.floor(Math.random()*colors.length)];
+  const colors = ['#3b82f6','#8b5cf6','#ec4899','#f59e0b','#10b981','#06b6d4','#6366f1','#f43f5e','#14b8a6','#a855f7'];
+  return colors[Math.floor(Math.random()*colors.length)];
 }
 
 function getColorByRank(rank) {
-    rank = parseInt(rank) || 999999;
-    if (rank <= 10) return '#22c55e';
-    if (rank <= 50) return '#3b82f6';
-    if (rank <= 100) return '#8b5cf6';
-    if (rank <= 500) return '#f59e0b';
-    return '#ef4444';
+  rank = parseInt(rank) || 999999;
+  if (rank <= 10) return '#22c55e';
+  if (rank <= 50) return '#3b82f6';
+  if (rank <= 100) return '#8b5cf6';
+  if (rank <= 500) return '#f59e0b';
+  return '#ef4444';
 }
 
 function getColorByScore(score, maxScore) {
-    const ratio = (maxScore && score) ? score / maxScore : 0;
-    if (ratio > 0.8) return '#22c55e';
-    if (ratio > 0.6) return '#3b82f6';
-    if (ratio > 0.4) return '#8b5cf6';
-    if (ratio > 0.2) return '#f59e0b';
-    return '#ef4444';
+  const ratio = (maxScore && score) ? score / maxScore : 0;
+  if (ratio > 0.8) return '#22c55e';
+  if (ratio > 0.6) return '#3b82f6';
+  if (ratio > 0.4) return '#8b5cf6';
+  if (ratio > 0.2) return '#f59e0b';
+  return '#ef4444';
 }
 
 function updateColors() {
-    const scheme = document.getElementById('colorScheme').value;
-    const maxScore = Math.max(...allTeams.map(t => parseFloat(t.score) || 0));
-    circles.forEach(c => {
-        let color;
-        if (isChampTeam(c.name)) { color = '#f59e0b'; }
-        else if (scheme === 'random') color = randomColor();
-        else if (scheme === 'rank') color = getColorByRank(c.rank);
-        else if (scheme === 'score') color = getColorByScore(c.score, maxScore);
-        c.circle.setStyle({ color: color, fillColor: color });
-    });
+  const scheme = document.getElementById('colorScheme').value;
+  const maxScore = Math.max(...allTeams.map(t => parseFloat(t.score) || 0));
+  circles.forEach(c => {
+    let color;
+    if (isChampTeam(c.name)) { color = '#f59e0b'; }
+    else if (scheme === 'random') color = randomColor();
+    else if (scheme === 'rank') color = getColorByRank(c.rank);
+    else if (scheme === 'score') color = getColorByScore(c.score, maxScore);
+    c.circle.setStyle({ color: color, fillColor: color });
+  });
 }
 
 function togglePanel() { document.getElementById('controlPanel').classList.toggle('hidden'); }
 function toggleRankingsPanel() { document.getElementById('rankingsPanel').classList.toggle('hidden'); }
 
 function toggleDarkMode() {
-    const isDark = document.getElementById('darkMode').checked;
-    document.body.style.background = isDark ? '#080c14' : '#f1f5f9';
-    document.body.style.color = isDark ? '#f0f4ff' : '#0f172a';
-    createTileLayer(isDark);
+  const isDark = document.getElementById('darkMode').checked;
+  document.body.style.background = isDark ? '#080c14' : '#f1f5f9';
+  document.body.style.color = isDark ? '#f0f4ff' : '#0f172a';
+  createTileLayer(isDark);
 }
 
 function updateMapVisibility() {
-    const topX = document.getElementById('topX').value ? parseInt(document.getElementById('topX').value) : null;
-    const selectedState = document.getElementById('stateFilter').value;
-    
-    const filteredTeams = allTeams.filter(team => {
-        let passesFilter = true;
-        let rankNum = parseInt(team.rank);
-        if (topX && rankNum && rankNum > topX) passesFilter = false;
-        if (passesFilter && selectedState && team.stateCode !== selectedState) passesFilter = false;
+  const topX = document.getElementById('topX').value ? parseInt(document.getElementById('topX').value) : null;
+  const selectedState = document.getElementById('stateFilter').value;
 
-        const circleData = allTeams.find(c => c.name === team.name);
-        if (circleData) {
-            if (passesFilter) {
-                if (!markerLayerGroup.hasLayer(circleData.circleRef)) markerLayerGroup.addLayer(circleData.circleRef);
-                circleData.circleRef.setStyle({ opacity:1, fillOpacity: isChampTeam(team.name) ? 0.8 : 0.8 });
-                circleData.circleRef.setPopupContent(makePopupHTML(team));
-            } else {
-                if (markerLayerGroup.hasLayer(circleData.circleRef)) markerLayerGroup.removeLayer(circleData.circleRef);
-            }
-        }
-        return passesFilter;
-    });
-    
-    if (document.getElementById('rankingViewSelect').value === 'overall') {
-        renderOverallRankings(filteredTeams);
+  const filteredTeams = allTeams.filter(team => {
+    let passesFilter = true;
+    let rankNum = parseInt(team.rank);
+    if (topX && rankNum && rankNum > topX) passesFilter = false;
+    if (passesFilter && selectedState && team.stateCode !== selectedState) passesFilter = false;
+
+    const circleData = allTeams.find(c => c.name === team.name);
+    if (circleData) {
+      if (passesFilter) {
+        if (!markerLayerGroup.hasLayer(circleData.circleRef)) markerLayerGroup.addLayer(circleData.circleRef);
+        circleData.circleRef.setStyle({ opacity:1, fillOpacity: isChampTeam(team.name) ? 0.8 : 0.8 });
+        circleData.circleRef.setPopupContent(makePopupHTML(team));
+      } else {
+        if (markerLayerGroup.hasLayer(circleData.circleRef)) markerLayerGroup.removeLayer(circleData.circleRef);
+      }
     }
+    return passesFilter;
+  });
+
+  if (document.getElementById('rankingViewSelect').value === 'overall') {
+    renderOverallRankings(filteredTeams);
+  }
 }
 
 function zoomToTeam(lat, lon, teamName) {
-    map.setView([lat, lon], 11);
-    setTimeout(() => {
-        const team = allTeams.find(t => t.name === teamName);
-        if (team && team.circleRef) team.circleRef.openPopup();
-    }, 300);
-    const view = document.getElementById('rankingViewSelect').value;
-    if (view !== 'overall') return;
-    document.querySelectorAll('.ranking-item').forEach(item => item.classList.remove('selected'));
-    const safeName = teamName.replace(/'/g, "\\'");
-    const rankItem = document.querySelector(`#topRankings .ranking-item[data-team-name="${safeName}"]`);
-    if (rankItem) { rankItem.scrollIntoView({ behavior: 'smooth', block: 'center' }); rankItem.classList.add('selected'); }
+  map.setView([lat, lon], 11);
+  setTimeout(() => {
+    const team = allTeams.find(t => t.name === teamName);
+    if (team && team.circleRef) team.circleRef.openPopup();
+  }, 300);
+  const view = document.getElementById('rankingViewSelect').value;
+  if (view !== 'overall') return;
+  document.querySelectorAll('.ranking-item').forEach(item => item.classList.remove('selected'));
+  const safeName = teamName.replace(/'/g, "\\'");
+  const rankItem = document.querySelector(`#topRankings .ranking-item[data-team-name="${safeName}"]`);
+  if (rankItem) { rankItem.scrollIntoView({ behavior: 'smooth', block: 'center' }); rankItem.classList.add('selected'); }
 }
 
 function handleSearchInput() {
-    const el = document.getElementById('teamSearch');
-    const q = el.value.trim().toLowerCase();
-    const suggestionsDiv = document.getElementById('suggestions');
-    document.querySelectorAll('.ranking-item.selected').forEach(item => item.classList.remove('selected'));
-    allTeams.forEach(t => {
-        if (t.circleRef && markerLayerGroup.hasLayer(t.circleRef)) {
-            if (t.name.toLowerCase().includes(q)) { t.circleRef.setStyle({ opacity: 1, fillOpacity: 0.8 }); }
-            else { t.circleRef.setStyle({ opacity: 0.12, fillOpacity: 0.05 }); }
-        }
-    });
-    if (!q) {
-        suggestionsDiv.classList.add('hidden');
-        suggestionsDiv.innerHTML = '';
-        updateMapVisibility();
-        return;
+  const el = document.getElementById('teamSearch');
+  const q = el.value.trim().toLowerCase();
+  const suggestionsDiv = document.getElementById('suggestions');
+  document.querySelectorAll('.ranking-item.selected').forEach(item => item.classList.remove('selected'));
+  allTeams.forEach(t => {
+    if (t.circleRef && markerLayerGroup.hasLayer(t.circleRef)) {
+      if (t.name.toLowerCase().includes(q)) { t.circleRef.setStyle({ opacity: 1, fillOpacity: 0.8 }); }
+      else { t.circleRef.setStyle({ opacity: 0.12, fillOpacity: 0.05 }); }
     }
-    const matches = allTeams.filter(t => t.name.toLowerCase().includes(q));
-    if (matches.length === 0) { suggestionsDiv.classList.add('hidden'); suggestionsDiv.innerHTML = ''; return; }
-    suggestionsDiv.innerHTML = matches.map(m => `<div class="suggestion-item" onclick="selectSuggestion('${m.name.replace(/'/g,"\\'")}') ">${m.name}</div>`).join('');
-    suggestionsDiv.classList.remove('hidden');
-    const firstMatch = matches[0];
-    if (firstMatch && firstMatch.circleRef) map.setView(firstMatch.circleRef.getLatLng(), 9);
-    suggestionsDiv.style.left = '0';
-    suggestionsDiv.style.top = (el.offsetHeight + 6) + 'px';
-    suggestionsDiv.style.width = el.offsetWidth + 'px';
+  });
+  if (!q) {
+    suggestionsDiv.classList.add('hidden');
+    suggestionsDiv.innerHTML = '';
+    updateMapVisibility();
+    return;
+  }
+  const matches = allTeams.filter(t => t.name.toLowerCase().includes(q));
+  if (matches.length === 0) { suggestionsDiv.classList.add('hidden'); suggestionsDiv.innerHTML = ''; return; }
+  suggestionsDiv.innerHTML = matches.map(m => `<div class="suggestion-item" onclick="selectSuggestion('${m.name.replace(/'/g,"\\'")}') ">${m.name}</div>`).join('');
+  suggestionsDiv.classList.remove('hidden');
+  const firstMatch = matches[0];
+  if (firstMatch && firstMatch.circleRef) map.setView(firstMatch.circleRef.getLatLng(), 9);
+  suggestionsDiv.style.left = '0';
+  suggestionsDiv.style.top = (el.offsetHeight + 6) + 'px';
+  suggestionsDiv.style.width = el.offsetWidth + 'px';
 }
 
 function selectSuggestion(name) {
-    document.getElementById('teamSearch').value = name;
-    document.getElementById('suggestions').classList.add('hidden');
-    document.getElementById('suggestions').innerHTML = '';
-    const team = allTeams.find(t => t.name === name);
-    if (team) zoomToTeam(team.lat, team.lon, team.name);
+  document.getElementById('teamSearch').value = name;
+  document.getElementById('suggestions').classList.add('hidden');
+  document.getElementById('suggestions').innerHTML = '';
+  const team = allTeams.find(t => t.name === name);
+  if (team) zoomToTeam(team.lat, team.lon, team.name);
 }
 
 document.addEventListener('click', (e) => {
-    const s = document.getElementById('suggestions');
-    const wrapper = document.querySelector('.search-wrapper');
-    if (s && wrapper && !wrapper.contains(e.target)) s.classList.add('hidden');
-    [document.getElementById('predSug1'), document.getElementById('predSug2')].forEach(sug => {
-        if (sug && !sug.contains(e.target)) sug.classList.add('hidden');
-    });
+  const s = document.getElementById('suggestions');
+  const wrapper = document.querySelector('.search-wrapper');
+  if (s && wrapper && !wrapper.contains(e.target)) s.classList.add('hidden');
+  [document.getElementById('predSug1'), document.getElementById('predSug2')].forEach(sug => {
+    if (sug && !sug.contains(e.target)) sug.classList.add('hidden');
+  });
 });
 
 window.addEventListener('resize', () => {
-    const openPopup = document.querySelector('.leaflet-popup');
-    if (openPopup) hideNearbyTeamsPanel();
+  const openPopup = document.querySelector('.leaflet-popup');
+  if (openPopup) hideNearbyTeamsPanel();
 });
 
 document.getElementById('radiusVal').innerText = document.getElementById('radiusSlider').value + '×';
 
 function calculateStateRanks() {
-    const teamsByState = {};
-    allTeams.forEach(team => {
-        if (team.stateCode) {
-            if (!teamsByState[team.stateCode]) teamsByState[team.stateCode] = [];
-            teamsByState[team.stateCode].push(team);
-        }
-    });
-    Object.keys(teamsByState).forEach(state => {
-        teamsByState[state].sort((a, b) => b.score - a.score);
-        teamsByState[state].forEach((team, index) => { team.stateRank = index + 1; });
-    });
+  const teamsByState = {};
+  allTeams.forEach(team => {
+    if (team.stateCode) {
+      if (!teamsByState[team.stateCode]) teamsByState[team.stateCode] = [];
+      teamsByState[team.stateCode].push(team);
+    }
+  });
+  Object.keys(teamsByState).forEach(state => {
+    teamsByState[state].sort((a, b) => b.score - a.score);
+    teamsByState[state].forEach((team, index) => { team.stateRank = index + 1; });
+  });
 }
 
 function openTools() {
@@ -2855,12 +3059,13 @@ function populateSetDropdowns() {
   const sorted = [...SET_ADJUSTMENTS].sort((a,b) => b.pg - a.pg);
   ['calcSetName','predSetName'].forEach(id => {
     const sel = document.getElementById(id);
+    if (!sel) return;
     const prevVal = sel.value;
     sel.innerHTML = '<option value="">-- Select Set --</option>';
     sorted.forEach(s => {
       const opt = document.createElement('option');
       opt.value = s.set;
-      opt.textContent = `${s.set} (P/G: ${s.pg.toFixed(2)})`;
+      opt.textContent = `${s.set} (TU: ${s.pg.toFixed(2)} · Bonus: ${s.ppb.toFixed(2)})`;
       sel.appendChild(opt);
     });
     if (prevVal && SET_ADJ_MAP[prevVal]) sel.value = prevVal;
@@ -2876,7 +3081,9 @@ function updateCalcSetAdj() {
     display.style.display = 'flex';
     document.getElementById('calcPGAdj').textContent = adj.pg.toFixed(4);
     document.getElementById('calcPPBAdj').textContent = adj.ppb.toFixed(4);
-  } else { display.style.display = 'none'; }
+  } else {
+    display.style.display = 'none';
+  }
 }
 
 function updatePredSetAdj() {
@@ -2886,7 +3093,12 @@ function updatePredSetAdj() {
     display.style.display = 'flex';
     document.getElementById('predPGAdj').textContent = adj.pg.toFixed(4);
     document.getElementById('predPPBAdj').textContent = adj.ppb.toFixed(4);
-  } else { display.style.display = 'none'; }
+  } else {
+    display.style.display = 'none';
+  }
+  if (document.getElementById('predOutput').style.display !== 'none') {
+    runPredictor();
+  }
 }
 
 function renderAdjTable() {
@@ -2931,9 +3143,9 @@ function addCalcRow() {
     </div>
     <div class="calc-grid">
       <div class="calc-field"><label>TUH</label><input type="number" id="cr${id}_tuh" placeholder="20" min="1" step="1" value="20"></div>
-      <div class="calc-field"><label>Median PPB</label><input type="number" id="cr${id}_medppb" placeholder="16" min="0" step="0.1" value="16"></div>
+      <div class="calc-field"><label>Median PPB (PPB̃_{-i})</label><input type="number" id="cr${id}_medppb" placeholder="16" min="0" step="0.1" value="16"></div>
     </div>
-    <div class="calc-field"><label>Median P/G</label><input type="number" id="cr${id}_medpg" placeholder="3" min="0" step="0.1" value="3"></div>
+    <div class="calc-field"><label>Median P/G (PG̃_{-i})</label><input type="number" id="cr${id}_medpg" placeholder="3" min="0" step="0.1" value="3"></div>
   `;
   document.getElementById('calcRows').appendChild(div);
 }
@@ -2943,11 +3155,24 @@ function removeCalcRow(id) {
   if (el) el.remove();
 }
 
+// #5 EXACT SCORE CALCULATOR FORMULA
 function calcTournamentScore(powers, tens, negs, ppb, tuh, medPPB, medPG, pgAdj, ppbAdj) {
-  const p = powers / tuh * 20 + pgAdj;
-  const t = tens / tuh * 20 + 2/5 * pgAdj;
-  const n = negs / tuh * 20;
-  return (25/4*p + 25/8*t + 25/12*(ppb+ppbAdj) + 3/8*(medPPB+ppbAdj) + 5/2*(medPG+pgAdj) - n - 20) / 2;
+  const safeTuh = tuh > 0 ? tuh : 20;
+  const PG = (powers / safeTuh) * 20;
+  const TG = (tens / safeTuh) * 20;
+  const NG = (negs / safeTuh) * 20;
+  const A_TU = pgAdj;
+  const A_B = ppbAdj;
+
+  return 0.5 * (
+    (25 / 4) * (PG + A_TU) +
+    (25 / 8) * (TG + 0.4 * A_TU) +
+    (25 / 12) * (ppb + A_B) +
+    0.45 * (medPPB + A_B) +
+    2.5 * (medPG + A_TU) -
+    NG -
+    9.38
+  );
 }
 
 function compositeScore(scores) {
@@ -2985,7 +3210,7 @@ function runCalculator() {
   breakdown.innerHTML = results.map((r,i) => `
     <div class="calc-results-row">
       <div class="calc-stat-box"><div class="calc-stat-label">Result #${r.id} Score</div><div class="calc-stat-value ${classes[i]||''}">${r.score.toFixed(3)}</div></div>
-      <div class="calc-stat-box"><div class="calc-stat-label">P/TU · T/TU · N/TU</div><div class="calc-stat-value" style="font-size:12px;">${(r.powers/r.tuh).toFixed(2)} · ${(r.tens/r.tuh).toFixed(2)} · ${(r.negs/r.tuh).toFixed(2)}</div></div>
+      <div class="calc-stat-box"><div class="calc-stat-label">P/20TU · T/20TU · N/20TU</div><div class="calc-stat-value" style="font-size:12px;">${((r.powers/r.tuh)*20).toFixed(2)} · ${((r.tens/r.tuh)*20).toFixed(2)} · ${((r.negs/r.tuh)*20).toFixed(2)}</div></div>
     </div>
   `).join('');
   document.getElementById('calcOutput').style.display = 'block';
@@ -3025,39 +3250,61 @@ function loadTeamInPredictor(name, score) {
 }
 
 function normCDF(x, mean, std) {
-  const z = (x - mean) / std;
+  const safeStd = std > 0 ? std : DEFAULT_STD_DEV;
+  const z = (x - mean) / safeStd;
   const t = 1 / (1 + 0.2315419 * Math.abs(z));
   const d = 0.3989423 * Math.exp(-z * z / 2);
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.7814779 + t * (-1.8212560 + t * 1.3302744))));
   return z > 0 ? 1 - p : p;
 }
 
+function getPredictorStdDev() {
+  const rawVal = parseFloat(document.getElementById('predStdDev')?.value);
+  return (!isNaN(rawVal) && rawVal > 0) ? rawVal : DEFAULT_STD_DEV;
+}
+
+function handleStdDevChange() {
+  const stdev = getPredictorStdDev();
+  const noteEl = document.getElementById('predStdNote');
+  if (noteEl) {
+    noteEl.textContent = `Scores based on 20 tossup game. Std dev: ±${stdev.toFixed(2)} pts.`;
+  }
+  if (document.getElementById('predOutput').style.display !== 'none') {
+    runPredictor();
+  }
+}
+
+function resolvePredictorTeam(num, fallbackName) {
+  const inputName = (document.getElementById(`predTeam${num}`)?.value || '').trim();
+  const overrideRaw = document.getElementById(`predScore${num}`)?.value;
+  const overrideNum = (overrideRaw !== '' && overrideRaw !== undefined) ? parseFloat(overrideRaw) : NaN;
+
+  const matched = allTeams.find(t => t.name.toLowerCase() === inputName.toLowerCase())
+    || allTeams.find(t => inputName && t.name.toLowerCase().includes(inputName.toLowerCase()));
+
+  if (!matched && isNaN(overrideNum)) return null;
+
+  return {
+    name: matched ? matched.name : (inputName || fallbackName),
+    score: !isNaN(overrideNum) ? overrideNum : matched.score
+  };
+}
+
 function runPredictor() {
-  const t1Name = document.getElementById('predTeam1').value.trim();
-  const t2Name = document.getElementById('predTeam2').value.trim();
-
-  const ov1 = parseFloat(document.getElementById('predScore1')?.value);
-  const ov2 = parseFloat(document.getElementById('predScore2')?.value);
-  let t1 = allTeams.find(t => t.name === t1Name);
-  let t2 = allTeams.find(t => t.name === t2Name);
-
-  if (!t1 && !isNaN(ov1)) t1 = { name: t1Name || 'Team 1', score: ov1 };
-  if (!t2 && !isNaN(ov2)) t2 = { name: t2Name || 'Team 2', score: ov2 };
+  const t1 = resolvePredictorTeam(1, 'Team 1');
+  const t2 = resolvePredictorTeam(2, 'Team 2');
 
   if (!t1 || !t2) {
-    alert('Please select two valid teams or enter override scores.');
+    alert('Please select two valid teams or enter override scores for both.');
     return;
   }
-
-  const effT1 = { ...t1, score: !isNaN(ov1) ? ov1 : t1.score };
-  const effT2 = { ...t2, score: !isNaN(ov2) ? ov2 : t2.score };
 
   const setAdj = SET_ADJ_MAP[document.getElementById('predSetName').value] || { pg: 0, ppb: 0 };
   const mPG = document.getElementById('manualPGAdj')?.value;
   const mPPB = document.getElementById('manualPPBAdj')?.value;
 
-  const pgAdj = (mPG !== "" && mPG !== undefined) ? parseFloat(mPG) : setAdj.pg;
-  const ppbAdj = (mPPB !== "" && mPPB !== undefined) ? parseFloat(mPPB) : setAdj.ppb;
+  const pgAdj = (mPG !== '' && mPG !== undefined && !isNaN(parseFloat(mPG))) ? parseFloat(mPG) : setAdj.pg;
+  const ppbAdj = (mPPB !== '' && mPPB !== undefined && !isNaN(parseFloat(mPPB))) ? parseFloat(mPPB) : setAdj.ppb;
 
   const getBackendData = (team, opp) => {
     const S = team.score;
@@ -3065,21 +3312,45 @@ function runPredictor() {
     const A = pgAdj;
     const B = ppbAdj;
 
-    const baseT = Math.max(0, PRED.tc_intercept + (PRED.tc_score * S) + (PRED.tc_opp * OS) + (PRED.tc_pg * A));
-    const powerRate = Math.max(0, PRED.pp_intercept + (PRED.pp_score * S) + (PRED.pp_opp * OS) + (PRED.pp_pg * A));
-    const rawPPB = Math.min(30, Math.max(0, PRED.ppb_intercept + (PRED.ppb_score * S) + (PRED.ppb_ppb * B)));
-    const rawNegs = Math.max(0, PRED.neg_intercept + (PRED.neg_score * S));
+    const baseT = Math.max(
+      0,
+      PRED_MODEL.tu.intercept +
+      (PRED_MODEL.tu.scoreWeight * S) +
+      (PRED_MODEL.tu.oppScoreWeight * OS) +
+      (PRED_MODEL.tu.pgAdjWeight * A)
+    );
+    const rawPowerRate =
+      PRED_MODEL.powerPct.intercept +
+      (PRED_MODEL.powerPct.scoreWeight * S) +
+      (PRED_MODEL.powerPct.oppScoreWeight * OS) +
+      (PRED_MODEL.powerPct.pgAdjWeight * A);
+    const powerRate = Math.min(1, Math.max(0, rawPowerRate));
+
+    const rawPPB = Math.min(
+      30,
+      Math.max(
+        0,
+        PRED_MODEL.ppb.intercept +
+        (PRED_MODEL.ppb.scoreWeight * S) +
+        (PRED_MODEL.ppb.ppbAdjWeight * B)
+      )
+    );
+    const rawNegs = Math.max(
+      0,
+      PRED_MODEL.negs.intercept +
+      (PRED_MODEL.negs.scoreWeight * S)
+    );
 
     return {
       rawPowers: baseT * powerRate,
-      rawTens: baseT * Math.max(0, (1 - powerRate)),
+      rawTens: baseT * Math.max(0, 1 - powerRate),
       rawNegs: rawNegs,
       rawPPB: rawPPB
     };
   };
 
-  const b1 = getBackendData(effT1, effT2);
-  const b2 = getBackendData(effT2, effT1);
+  const b1 = getBackendData(t1, t2);
+  const b2 = getBackendData(t2, t1);
 
   const gameTotalTU = b1.rawPowers + b1.rawTens + b2.rawPowers + b2.rawTens;
   const gameScale = gameTotalTU > 20 ? (20 / gameTotalTU) : 1;
@@ -3108,18 +3379,17 @@ function runPredictor() {
   const score1 = calcScore(f1_p, f1_t, f1_n, b1.rawPPB);
   const score2 = calcScore(f2_p, f2_t, f2_n, b2.rawPPB);
 
+  document.getElementById('predCard1Title').textContent = t1.name;
+  document.getElementById('predCard2Title').textContent = t2.name;
   document.getElementById('predScoreDisplay').textContent = `${score1} — ${score2}`;
   document.getElementById('predWinnerName').textContent = score1 > score2 ? t1.name : (score2 > score1 ? t2.name : 'Tie');
 
-  const stdInput = parseFloat(document.getElementById('predStdDev')?.value);
-  const stdev = (!isNaN(stdInput) && stdInput > 0) ? stdInput : PRED.STD_DEV;
-  const stdNoteEl = document.getElementById('predStdDevNote');
-  if (stdNoteEl) stdNoteEl.textContent = `Scores based on 20 tossup game. Std dev: ±${stdev} pts.`;
+  const stdev = getPredictorStdDev();
   const winProb1 = score1 > score2 ? normCDF(0, score2 - score1, stdev) : 1 - normCDF(0, score1 - score2, stdev);
 
   document.getElementById('predProbFill').style.width = (winProb1 * 100) + '%';
-  document.getElementById('predProb1Label').textContent = `${t1.name.split('(')[0]}: ${(winProb1 * 100).toFixed(1)}%`;
-  document.getElementById('predProb2Label').textContent = `${t2.name.split('(')[0]}: ${((1 - winProb1) * 100).toFixed(1)}%`;
+  document.getElementById('predProb1Label').textContent = `${t1.name.split('(')[0].trim()}: ${(winProb1 * 100).toFixed(1)}%`;
+  document.getElementById('predProb2Label').textContent = `${t2.name.split('(')[0].trim()}: ${((1 - winProb1) * 100).toFixed(1)}%`;
 
   const updateTable = (num, p, t, n, ppb) => {
     document.getElementById(`predT${num}Powers`).textContent = p.toFixed(2);
@@ -3131,399 +3401,174 @@ function runPredictor() {
   updateTable(1, f1_p, f1_t, f1_n, b1.rawPPB);
   updateTable(2, f2_p, f2_t, f2_n, b2.rawPPB);
 
+  document.getElementById('predStdNote').textContent = `Scores based on 20 tossup game. Std dev: ±${stdev.toFixed(2)} pts.`;
   document.getElementById('predOutput').style.display = 'block';
 }
 
-
 function dismissChampAndOpenPoll() {
-    const overlay = document.getElementById('champOverlay');
-    if (overlay) {
-        overlay.style.opacity = '0';
-        setTimeout(() => {
-            overlay.remove();
-        }, 200);
-    }
-}
-
-function showHsnctPollPopup() {
-    const existing = document.getElementById('hsnctPollPopupOverlay');
-    if (existing) existing.remove();
-
-    const pollOverlay = document.createElement('div');
-    pollOverlay.id = 'hsnctPollPopupOverlay';
-    pollOverlay.style.cssText = `
-        position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-        z-index: 9500; display: flex; align-items: center;
-        justify-content: center; backdrop-filter: blur(4px);
-    `;
-
-    const pollModal = document.createElement('div');
-    pollModal.style.cssText = `
-        background: var(--bg-surface); border: 1px solid var(--border-active);
-        border-radius: var(--radius-lg); box-shadow: var(--shadow-panel);
-        width: min(400px, calc(100vw - 32px)); padding: 24px; text-align: center;
-    `;
-
-    pollModal.innerHTML = `
-        <h3 style="color: var(--text-primary); margin-bottom: 12px; font-size: 18px;">HSNCT Predictions Poll</h3>
-        <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-bottom: 20px;">
-            Who are your <strong>Top 10</strong> for HSNCT? Fill out the poll to see how your picks compare.
-            Overall responses will appear on the <strong>"HSNCT Poll"</strong> Tab.
-        </p>
-        <a href="https://forms.gle/apyZR2vNb3U9t7M37" target="_blank"
-           style="display: block; background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
-                  color: white; padding: 12px; border-radius: var(--radius-md); text-decoration: none;
-                  font-weight: 700; margin-bottom: 12px; font-size: 13px;"
-           onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-           Fill Out the Poll
-        </a>
-        <button id="closePollPopupBtn" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; text-decoration: underline; font-family: var(--font-body);">
-            Maybe later
-        </button>
-    `;
-
-    pollOverlay.appendChild(pollModal);
-    document.body.appendChild(pollOverlay);
-
-    pollModal.querySelector('#closePollPopupBtn').onclick = () => pollOverlay.remove();
+  const overlay = document.getElementById('champOverlay');
+  if (overlay) {
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+      overlay.remove();
+    }, 200);
+  }
 }
 
 function openPollModal() {
-    document.getElementById('pollOverlay').classList.add('visible');
+  document.getElementById('pollOverlay').classList.add('visible');
 }
 
 function closePollModal() {
-    document.getElementById('pollOverlay').classList.remove('visible');
+  document.getElementById('pollOverlay').classList.remove('visible');
 }
 
 function switchPollTab(tab) {
-    pollCurrentTab = tab;
-    document.getElementById('pollTabPoints').classList.toggle('active', tab === 'points');
-    document.getElementById('pollTabMentions').classList.toggle('active', tab === 'mentions');
-    document.getElementById('pollTabBrowse').classList.toggle('active', tab === 'browse');
+  pollCurrentTab = tab;
+  document.getElementById('pollTabPoints').classList.toggle('active', tab === 'points');
+  document.getElementById('pollTabMentions').classList.toggle('active', tab === 'mentions');
+  document.getElementById('pollTabBrowse').classList.toggle('active', tab === 'browse');
 
-    const isLeaderboard = tab === 'points' || tab === 'mentions';
-    document.getElementById('pollLeaderboardView').classList.toggle('hidden', !isLeaderboard);
-    document.getElementById('pollBrowseView').classList.toggle('hidden', tab !== 'browse');
+  const isLeaderboard = tab === 'points' || tab === 'mentions';
+  document.getElementById('pollLeaderboardView').classList.toggle('hidden', !isLeaderboard);
+  document.getElementById('pollBrowseView').classList.toggle('hidden', tab !== 'browse');
 
-    if (isLeaderboard) {
-        renderPollLeaderboard();
-    } else if (tab === 'browse') {
-        renderPollBallot();
-    }
+  if (isLeaderboard) {
+    renderPollLeaderboard();
+  } else if (tab === 'browse') {
+    renderPollBallot();
+  }
 }
 
 async function loadPollResults() {
-    document.getElementById('pollLeaderboard').innerHTML = '<div class="poll-empty">Loading…</div>';
-    document.getElementById('pollBallotContainer').innerHTML = '<div class="poll-empty">Loading…</div>';
-    document.getElementById('pollVotesCount').textContent = 'Loading...';
+  document.getElementById('pollLeaderboard').innerHTML = '<div class="poll-empty">Loading…</div>';
+  document.getElementById('pollBallotContainer').innerHTML = '<div class="poll-empty">Loading…</div>';
+  document.getElementById('pollVotesCount').textContent = 'Loading...';
 
-    try {
-        const sheetUrl = `https://docs.google.com/spreadsheets/d/1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201`;
-        const resp = await fetch(sheetUrl);
-        const csvText = await resp.text();
-        const parsed = Papa.parse(csvText, { header: false, skipEmptyLines: true });
-        const rows = parsed.data;
-        const dataRows = rows.slice(1);
-
-        pollAllResponses = [];
-        pollPointsMap = {};
-        pollMentionsMap = {};
-
-        dataRows.forEach(cols => {
-            const ts = (cols[0] || '').trim();
-            const teams = [];
-            for (let i = 0; i < 10; i++) {
-                const team = (cols[2 + i] || '').trim();
-                if (team) teams.push(team);
-            }
-            if (teams.length === 0) return;
-
-            pollAllResponses.push({ ts, teams });
-
-            const seen = new Set();
-            teams.forEach((team, idx) => {
-                const pts = 10 - idx;
-                pollPointsMap[team] = (pollPointsMap[team] || 0) + pts;
-                if (!seen.has(team)) {
-                    pollMentionsMap[team] = (pollMentionsMap[team] || 0) + 1;
-                    seen.add(team);
-                }
-            });
-        });
-
-        const voteCount = pollAllResponses.length;
-        document.getElementById('pollVotesCount').textContent =
-            `${voteCount} vote${voteCount !== 1 ? 's' : ''} submitted`;
-
-        pollCurrentResponseIdx = 0;
-
-        if (pollCurrentTab === 'browse') {
-            renderPollBallot();
-        } else {
-            renderPollLeaderboard();
-        }
-    } catch(e) {
-        console.error('Poll load error:', e);
-        document.getElementById('pollLeaderboard').innerHTML = '<div class="poll-empty">Could not load results.</div>';
-        document.getElementById('pollBallotContainer').innerHTML = '<div class="poll-empty">Could not load results.</div>';
-        document.getElementById('pollVotesCount').textContent = 'Error loading';
-    }
-}
-
-// ── RENDER LEADERBOARD ──
-function renderPollLeaderboard() {
-    const sourceMap = pollCurrentTab === 'points' ? pollPointsMap : pollMentionsMap;
-    const entries = Object.entries(sourceMap).sort((a, b) => b[1] - a[1]).slice(0, 25);
-    const maxVal = entries.length > 0 ? entries[0][1] : 1;
-    const suffix = pollCurrentTab === 'points' ? 'pt' : '×';
-
-    const lb = document.getElementById('pollLeaderboard');
-    if (!entries.length) {
-        lb.innerHTML = '<div class="poll-empty">No votes yet — be the first!</div>';
-        return;
-    }
-
-    lb.innerHTML = entries.map(([team, val], idx) => {
-        const rank = idx + 1;
-        const rankClass = rank === 1 ? 'poll-lb-rank r1' : rank === 2 ? 'poll-lb-rank r2' : rank === 3 ? 'poll-lb-rank r3' : 'poll-lb-rank';
-        const barPct = Math.round((val / maxVal) * 100);
-        return `<div class="poll-lb-item">
-            <span class="${rankClass}">${rank}</span>
-            <span class="poll-lb-team">${team}</span>
-            <div class="poll-lb-bar-wrap"><div class="poll-lb-bar" style="width:${barPct}%"></div></div>
-            <span class="poll-lb-val">${val}${suffix}</span>
-        </div>`;
-    }).join('');
-}
-
-// ── BROWSE RESPONSES NAVIGATION ──
-function changePollResponse(dir) {
-    pollCurrentResponseIdx = Math.max(0, Math.min(pollAllResponses.length - 1, pollCurrentResponseIdx + dir));
-    renderPollBallot();
-}
-
-// ── RENDER INDIVIDUAL BALLOT ──
-function renderPollBallot() {
-    const counter = document.getElementById('pollBrowseCounter');
-    const container = document.getElementById('pollBallotContainer');
-    const btnPrev = document.getElementById('pollBrowsePrev');
-    const btnNext = document.getElementById('pollBrowseNext');
-
-    if (!pollAllResponses.length) {
-        counter.textContent = '0 / 0';
-        container.innerHTML = '<div class="poll-empty">No responses yet.</div>';
-        btnPrev.disabled = true;
-        btnNext.disabled = true;
-        return;
-    }
-
-    counter.textContent = `${pollCurrentResponseIdx + 1} / ${pollAllResponses.length}`;
-    btnPrev.disabled = pollCurrentResponseIdx === 0;
-    btnNext.disabled = pollCurrentResponseIdx === pollAllResponses.length - 1;
-
-    const resp = pollAllResponses[pollCurrentResponseIdx];
-    const tsDisplay = resp.ts ? resp.ts.replace(/:\d{2}\s*(AM|PM)?$/i, '$1').trim() : 'Unknown time';
-
-    const items = resp.teams.map((team, idx) => {
-        const pos = idx + 1;
-        const pts = 10 - idx;
-        const posClass = pos <= 3 ? 'poll-ballot-pos top3' : 'poll-ballot-pos';
-        return `<div class="poll-ballot-item">
-            <span class="${posClass}">${pos}</span>
-            <span class="poll-ballot-team">${team}</span>
-            <span class="poll-ballot-pts">${pts}pt</span>
-        </div>`;
-    }).join('');
-
-    container.innerHTML = `
-        <div class="poll-ballot-card">
-            <div class="poll-ballot-header">
-                <span class="poll-ballot-anon">Anonymous submission</span>
-                <span class="poll-ballot-ts">${tsDisplay}</span>
-            </div>
-            ${items}
-        </div>`;
-}
-
-// ── AUTO-UPDATING SHEETS (Set Key + Adj, Accolades, Game Train Data) ──
-function fetchRawSheetRows(sheetId, sheetName) {
-  const url = SHEET_BY_ID(sheetId, sheetName);
-  return new Promise((resolve, reject) => {
-    Papa.parse(url, {
-      download: true,
-      header: false,
-      skipEmptyLines: false,
-      complete: (results) => resolve(results.data || []),
-      error: (err) => reject(err)
-    });
-  });
-}
-
-async function loadDynamicSetAdjustments(sheetId) {
   try {
-    const rows = await fetchRawSheetRows(sheetId, 'Set Key + Adj');
-    const parsed = [];
-    // Skip header row (row 0); cols: A (0)=Set, C (2)=TU Adj (P/G), D (3)=Bonus Adj (PPB)
-    for (let i = 1; i < rows.length; i++) {
-      const r = rows[i] || [];
-      const setName = String(r[0] || '').trim();
-      const pgVal = parseFloat(r[2]);
-      const ppbVal = parseFloat(r[3]);
-      if (!setName || isNaN(pgVal) || isNaN(ppbVal)) continue;
-      parsed.push({ set: setName, pg: pgVal, ppb: ppbVal });
+    const sheetUrl = `https://docs.google.com/spreadsheets/d/1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201`;
+    const resp = await fetch(sheetUrl);
+    const csvText = await resp.text();
+    const parsed = Papa.parse(csvText, { header: false, skipEmptyLines: true });
+    const rows = parsed.data;
+    const dataRows = rows.slice(1);
+
+    pollAllResponses = [];
+    pollPointsMap = {};
+    pollMentionsMap = {};
+
+    dataRows.forEach(cols => {
+      const ts = (cols[0] || '').trim();
+      const teams = [];
+      for (let i = 0; i < 10; i++) {
+        const team = (cols[2 + i] || '').trim();
+        if (team) teams.push(team);
+      }
+      if (teams.length === 0) return;
+
+      pollAllResponses.push({ ts, teams });
+
+      const seen = new Set();
+      teams.forEach((team, idx) => {
+        const pts = 10 - idx;
+        pollPointsMap[team] = (pollPointsMap[team] || 0) + pts;
+        if (!seen.has(team)) {
+          pollMentionsMap[team] = (pollMentionsMap[team] || 0) + 1;
+          seen.add(team);
+        }
+      });
+    });
+
+    const voteCount = pollAllResponses.length;
+    document.getElementById('pollVotesCount').textContent =
+      `${voteCount} vote${voteCount !== 1 ? 's' : ''} submitted`;
+
+    pollCurrentResponseIdx = 0;
+
+    if (pollCurrentTab === 'browse') {
+      renderPollBallot();
+    } else {
+      renderPollLeaderboard();
     }
-    if (parsed.length > 0) {
-      SET_ADJUSTMENTS = parsed;
-      rebuildSetAdjMap();
-      populateSetDropdowns();
-      renderAdjTable();
-    }
-  } catch (e) {
-    console.warn('Could not auto-update Set Key + Adj, keeping existing values:', e);
+  } catch(e) {
+    console.error('Poll load error:', e);
+    document.getElementById('pollLeaderboard').innerHTML = '<div class="poll-empty">Could not load results.</div>';
+    document.getElementById('pollBallotContainer').innerHTML = '<div class="poll-empty">Could not load results.</div>';
+    document.getElementById('pollVotesCount').textContent = 'Error loading';
   }
 }
 
-async function loadDynamicAccoladesAndStateRanks(isPreviousYear) {
-  if (isPreviousYear) {
-    renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
-    renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
-    renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
+function renderPollLeaderboard() {
+  const sourceMap = pollCurrentTab === 'points' ? pollPointsMap : pollMentionsMap;
+  const entries = Object.entries(sourceMap).sort((a, b) => b[1] - a[1]).slice(0, 25);
+  const maxVal = entries.length > 0 ? entries[0][1] : 1;
+  const suffix = pollCurrentTab === 'points' ? 'pt' : '×';
+
+  const lb = document.getElementById('pollLeaderboard');
+  if (!entries.length) {
+    lb.innerHTML = '<div class="poll-empty">No votes yet — be the first!</div>';
     return;
   }
 
-  try {
-    const rows = await fetchRawSheetRows(CURRENT_SHEET_ID, 'Accolades');
-    const hsList = [];
-    const msList = [];
-    const accList = [];
+  lb.innerHTML = entries.map(([team, val], idx) => {
+    const rank = idx + 1;
+    const rankClass = rank === 1 ? 'poll-lb-rank r1' : rank === 2 ? 'poll-lb-rank r2' : rank === 3 ? 'poll-lb-rank r3' : 'poll-lb-rank';
+    const barPct = Math.round((val / maxVal) * 100);
+    return `<div class="poll-lb-item">
+      <span class="${rankClass}">${rank}</span>
+      <span class="poll-lb-team">${team}</span>
+      <div class="poll-lb-bar-wrap"><div class="poll-lb-bar" style="width:${barPct}%"></div></div>
+      <span class="poll-lb-val">${val}${suffix}</span>
+    </div>`;
+  }).join('');
+}
 
-    // Dynamically iterate through all rows without capping the number of states
-    // Cols A-C (0,1,2): HS State Ranks (Rank, State Code, Strength)
-    // Cols E-G (4,5,6): MS State Ranks (Rank, State Code, Strength)
-    // Col I (8): Alternating Title (even row index 0,2,4...) and Detail (odd row index 1,3,5...)
-    for (let i = 1; i < rows.length; i++) {
-      const r = rows[i] || [];
+function changePollResponse(dir) {
+  pollCurrentResponseIdx = Math.max(0, Math.min(pollAllResponses.length - 1, pollCurrentResponseIdx + dir));
+  renderPollBallot();
+}
 
-      const hsRank = parseInt(String(r[0] || '').trim(), 10);
-      const hsCode = String(r[1] || '').trim();
-      const hsStr = parseFloat(r[2]);
-      if (!isNaN(hsRank) && hsCode && !isNaN(hsStr) && hsStr > 0) {
-        hsList.push({
-          rank: hsRank,
-          circuit: getCircuitFullName(hsCode),
-          strength: hsStr
-        });
-      }
+function renderPollBallot() {
+  const counter = document.getElementById('pollBrowseCounter');
+  const container = document.getElementById('pollBallotContainer');
+  const btnPrev = document.getElementById('pollBrowsePrev');
+  const btnNext = document.getElementById('pollBrowseNext');
 
-      const msRank = parseInt(String(r[4] || '').trim(), 10);
-      const msCode = String(r[5] || '').trim();
-      const msStr = parseFloat(r[6]);
-      if (!isNaN(msRank) && msCode && !isNaN(msStr) && msStr > 0) {
-        msList.push({
-          rank: msRank,
-          circuit: getCircuitFullName(msCode),
-          strength: msStr
-        });
-      }
-    }
-
-    // Parse Accolades from Column I (index 8): Title on row 2k, Detail on row 2k+1
-    for (let i = 0; i + 1 < rows.length; i += 2) {
-      const title = String((rows[i] || [])[8] || '').trim();
-      const detail = String((rows[i + 1] || [])[8] || '').trim();
-      if (title && detail) {
-        accList.push({ title, detail });
-      }
-    }
-
-    if (hsList.length > 0) renderCircuitRankings(hsList, 'hsCircuitRankings');
-    else renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
-
-    if (msList.length > 0) renderCircuitRankings(msList, 'msCircuitRankings');
-    else renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
-
-    if (accList.length > 0) renderAccolades(accList, 'accoladesList');
-    else renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
-  } catch (e) {
-    console.warn('Could not auto-update Accolades / State Ranks, using static fallback:', e);
-    renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
-    renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
-    renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
+  if (!pollAllResponses.length) {
+    counter.textContent = '0 / 0';
+    container.innerHTML = '<div class="poll-empty">No responses yet.</div>';
+    btnPrev.disabled = true;
+    btnNext.disabled = true;
+    return;
   }
+
+  counter.textContent = `${pollCurrentResponseIdx + 1} / ${pollAllResponses.length}`;
+  btnPrev.disabled = pollCurrentResponseIdx === 0;
+  btnNext.disabled = pollCurrentResponseIdx === pollAllResponses.length - 1;
+
+  const resp = pollAllResponses[pollCurrentResponseIdx];
+  const tsDisplay = resp.ts ? resp.ts.replace(/:\d{2}\s*(AM|PM)?$/i, '$1').trim() : 'Unknown time';
+
+  const items = resp.teams.map((team, idx) => {
+    const pos = idx + 1;
+    const pts = 10 - idx;
+    const posClass = pos <= 3 ? 'poll-ballot-pos top3' : 'poll-ballot-pos';
+    return `<div class="poll-ballot-item">
+      <span class="${posClass}">${pos}</span>
+      <span class="poll-ballot-team">${team}</span>
+      <span class="poll-ballot-pts">${pts}pt</span>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="poll-ballot-card">
+      <div class="poll-ballot-header">
+        <span class="poll-ballot-anon">Anonymous submission</span>
+        <span class="poll-ballot-ts">${tsDisplay}</span>
+      </div>
+      ${items}
+    </div>`;
 }
-
-async function loadDynamicPredictorCoeffs(sheetId) {
-  try {
-    const rows = await fetchRawSheetRows(sheetId, 'Game Train Data');
-    let section = '';
-    const updated = { ...PRED };
-    let foundCount = 0;
-
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i] || [];
-      const label = String(r[13] || '').trim(); // Col N
-      const val = parseFloat(r[14]);             // Col O
-      if (!label) continue;
-
-      const low = label.toLowerCase();
-      if (low.includes('tossups converted')) {
-        section = 'tc';
-        continue;
-      } else if (low.includes('power percent')) {
-        section = 'pp';
-        continue;
-      } else if (low.includes('ppb algorithm')) {
-        section = 'ppb';
-        continue;
-      } else if (low.includes('negs algorithm')) {
-        section = 'neg';
-        continue;
-      }
-
-      if (isNaN(val)) continue;
-
-      if (section === 'tc') {
-        if (low.includes('intercept')) { updated.tc_intercept = val; foundCount++; }
-        else if (low.startsWith('score')) { updated.tc_score = val; foundCount++; }
-        else if (low.startsWith('opp')) { updated.tc_opp = val; foundCount++; }
-        else if (low.includes('p/g')) { updated.tc_pg = val; foundCount++; }
-      } else if (section === 'pp') {
-        if (low.includes('intercept')) { updated.pp_intercept = val; foundCount++; }
-        else if (low.startsWith('score')) { updated.pp_score = val; foundCount++; }
-        else if (low.startsWith('opp')) { updated.pp_opp = val; foundCount++; }
-        else if (low.includes('p/g')) { updated.pp_pg = val; foundCount++; }
-      } else if (section === 'ppb') {
-        if (low.includes('intercept')) { updated.ppb_intercept = val; foundCount++; }
-        else if (low.startsWith('score')) { updated.ppb_score = val; foundCount++; }
-        else if (low.includes('ppb')) { updated.ppb_ppb = val; foundCount++; }
-      } else if (section === 'neg') {
-        if (low.includes('intercept')) { updated.neg_intercept = val; foundCount++; }
-        else if (low.startsWith('score')) { updated.neg_score = val; foundCount++; }
-      }
-    }
-
-    if (foundCount >= 10) {
-      PRED = updated;
-      if (document.getElementById('predOutput')?.style.display === 'block') {
-        runPredictor();
-      }
-    }
-  } catch (e) {
-    console.warn('Could not auto-update Game Train Data coefficients, keeping existing values:', e);
-  }
-}
-
-async function loadDynamicConfigs() {
-  const isPrevious = getYear() === '2025-2026';
-  const targetSheetId = isPrevious ? PREVIOUS_SHEET_ID : CURRENT_SHEET_ID;
-  await Promise.all([
-    loadDynamicSetAdjustments(targetSheetId),
-    loadDynamicAccoladesAndStateRanks(isPrevious),
-    loadDynamicPredictorCoeffs(targetSheetId)
-  ]);
-}
-
 </script>
 </body>
 </html>
