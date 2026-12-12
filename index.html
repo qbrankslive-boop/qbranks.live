@@ -924,7 +924,6 @@
       #toolsModal { width: calc(100vw - 16px); }
     }
 
-    /* ── CHAMPIONSHIP POPUP ── */
     #champOverlay {
       position: fixed;
       inset: 0;
@@ -1020,7 +1019,6 @@
       color: var(--text-primary);
     }
 
-    /* ── GOLD RANKING ITEMS ── */
     .ranking-item.champ-gold {
       background: linear-gradient(90deg, rgba(251,191,36,0.13) 0%, rgba(251,191,36,0.03) 100%) !important;
       border-left: 3px solid #f59e0b;
@@ -1037,7 +1035,6 @@
       opacity: 0.7;
     }
 
-    /* ── HSNCT POLL MODAL ── */
     #pollOverlay {
       position: fixed;
       inset: 0;
@@ -1120,7 +1117,6 @@
     }
     .poll-skip-btn:hover { color: var(--text-secondary); border-color: var(--border-soft); }
 
-    /* ── POLL LEADERBOARD in sidebar ── */
     .poll-sidebar-header {
       padding: 12px 16px 8px;
       border-bottom: 1px solid var(--border-subtle);
@@ -1229,7 +1225,6 @@
     }
     .poll-empty { font-size: 11px; color: var(--text-muted); padding: 14px 16px; text-align: center; font-style: italic; }
 
-    /* ── BROWSE RESPONSES ── */
     .poll-browse-nav {
       display: flex;
       align-items: center;
@@ -1381,7 +1376,6 @@
   </div>
 </div>
 
-<!-- ── HSNCT POLL MODAL ── -->
 <div id="pollOverlay">
   <div id="pollModal">
     <div class="poll-modal-header">
@@ -1568,7 +1562,6 @@
     <div id="accoladesList"></div>
   </div>
 
-  <!-- HSNCT Poll tab in sidebar -->
   <div id="hsnctPollContent" class="hidden">
     <div class="poll-sidebar-header">
       <div class="poll-sidebar-title">HSNCT Poll</div>
@@ -1581,12 +1574,10 @@
     <a href="https://forms.gle/apyZR2vNb3U9t7M37" target="_blank" rel="noopener" class="poll-vote-btn" style="text-decoration:none;display:block;">+ Cast your vote ↗</a>
     <div class="poll-votes-count" id="pollVotesCount">Loading...</div>
 
-    <!-- Leaderboard view -->
     <div id="pollLeaderboardView">
       <div id="pollLeaderboard"><div class="poll-empty">Loading results…</div></div>
     </div>
 
-    <!-- Browse responses view -->
     <div id="pollBrowseView" class="hidden">
       <div class="poll-browse-nav">
         <button class="poll-browse-btn" id="pollBrowsePrev" onclick="changePollResponse(-1)" disabled>← Prev</button>
@@ -1740,7 +1731,6 @@
       </div>
     </div>
 
-    <!-- SET ADJUSTMENTS -->
     <div id="toolSetAdj" class="tool-panel">
       <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Set difficulty adjustments (autoupdating from <code>Set Key + Adj</code>). Higher = harder. Click a row to load it into the Calculator or Predictor.</p>
       <div class="adj-table-wrap">
@@ -1782,17 +1772,14 @@
 </div>
 
 <script>
-// ── HSNCT POLL TEAMS ──
 const POLL_TEAMS = ["Lexington (MA) A","Strake Jesuit (TX) A","Stevenson (IL) A","Northview (GA) A","Chapel Hill (NC) A","Park Tudor (IN) A","Johns Creek (GA) A","Hoover (AL) A","St. Mark's School of Texas (TX) A","Montgomery Blair (MD) A","Caddo Magnet (LA) A","Belmont (MA) A","Hazen (WA) A","Minnetonka (MN) A","Carmel (IN) A","HSMSE at CCNY (NY) A","Mission San Jose (CA) A","Lambert (GA) A","Livingston (NJ) A","Seven Lakes (TX) A","Henderson (PA) A","Fremd (IL) A","Saratoga (CA) A","Vista Del Lago (CA) A","Classen (OK) A","Del Norte (CA) A","Okemos (MI) A","University School of Nashville (TN) A","St. Mark's School of Texas (TX) B","Innovation Academy (GA) A","Bella Vista (CA) A","Thomas Jefferson Science & Tech (VA) A","Marianna (FL) A","Lightridge (VA) A","Cinco Ranch (TX) A","McLean (VA) A","Saint Francis (CA) A","Detroit Catholic Central (MI) A","West Point (AL) A","Greenhill (TX) A","Strake Jesuit (TX) C","Frazer (FL) A","Strake Jesuit (TX) B","Eastchester (NY) A","Coppell (TX) A","Thomas Jefferson Science & Tech (VA) C","St. Xavier (OH) A","Harker (CA) A","Cistercian (TX) A","Darien (CT) A","Eden Prairie (MN) A","Vista Del Lago (CA) B","Boise (ID) A","Glenbrook South (IL) A","Moravian Academy (PA) A","Great Valley (PA) A","Hunter (NY) A","Plano West (TX) A","Morgantown (WV) A","duPont Manual (KY) A","Okemos (MI) B","Belmont (MA) B","Mason (OH) A","Wayzata (MN) A","New Berlin (IL) A","Compass (VA) A","St. Joseph Central (MO) A","Minnetonka (MN) B","University School of Nashville (TN) B","Westminster (GA) A","DeBakey (TX) A","Chattahoochee (GA) A","Trinity (KY) A","Northside College Prep (IL) A","LASA (TX) A","Merrol Hyde (TN) A","Barrington (IL) A","Walker (GA) A","Archbishop Mitty (CA) A","Hanover (NH) A","West Windsor-Plainsboro North (NJ) A","Canyon Crest (CA) A","Bellarmine College Prep (CA) A","Keith Country Day (IL) A","Springfield (IL) A","Blacksburg (VA) A","Winston Churchill (MD) A","Livingston (NJ) B","Detroit Catholic Central (MI) B","North Allegheny (PA) A","Midtown (GA) A","Hunter (NY) B","Solon (OH) A","Caddo Magnet (LA) B","Northmont (OH) A","Herron (IN) A","Downingtown STEM (PA) A","IMSA (IL) A","Stanton College Prep (FL) A","BASIS McLean (VA) A","Copley (OH) A","Southside (AL) A","Maggie Walker Governor's School (VA) A","Fletcher (FL) A","Gunn (CA) A","Central Hardin (KY) A","Vista Del Lago (CA) C","Innovation Academy (GA) B","Hockaday (TX) A","Northview (GA) B","John Adams (IN) A","Morris (OK) A","Overlake (WA) A","Enloe (NC) A","BASIS Fremont (CA) A","Cinco Ranch (TX) B","Southside (SC) A","Carmel (IN) B","Hinsdale Central (IL) A","Lambert (GA) B","Clark (NV) A","HSMSE at CCNY (NY) B","Centennial (MD) A","Ransom Everglades (FL) B","Walnut Hills (OH) A","Carnegie Vanguard (TX) A","Johns Creek (GA) B","White Station (TN) A","Elkhorn (NE) A","St. John's (TX) A","Boyle County (KY) A","June Buchanan (KY) A","Round Rock (TX) A","Troy (NY) A","Francis Parker (IL) A","Seven Lakes (TX) B","Chattahoochee (GA) B","North Carolina Science and Math (NC) A","Waltham (MA) A","Stevenson (IL) B","Arcadia (CA) A","Henderson (PA) B","Normal University (IL) A","Classical Academy (CO) A","Livingston (NJ) C","Collierville (TN) A","Eden Prairie (MN) B","Elkhorn South (NE) A","Father Dueñas (GU) A","Villa Rica (GA) A","Lumpkin County (GA) A","East Hamilton (TN) A","Coronado (TX) A","North Hall (GA) A","Blake (MN) A","Oswego East (IL) A","North Oconee (GA) A","Greenhills School (MI) A","Buckhorn (AL) A","Park Hills Central (MO) A","Bishop's School (CA) A","Russellville (AR) A","Johnson Central (KY) A","Pebble Hills (TX) A","Livonia Churchill (MI) A","Eastlake (TX) A","Coronado (TX) B","Normal University (IL) B","Beckham (SC) A","Cheyenne Mountain (CO) A","Northgate (GA) A","North Central (IN) A","Thomas Jefferson Science & Tech (VA) D","Minnetonka (MN) C","North Gwinnett (GA) A","DeBakey (TX) B","Lee's Summit West (MO) A","Raleigh Charter (NC) A","Homewood-Flossmoor (IL) A","Centennial (MD) B","St. John's Jesuit (OH) A","Francis Parker (CA) A","University City (CA) A","Wayzata (MN) B","Paideia (GA) A","Providence (MN) A","Poolesville (MD) A","Barrington (IL) B","Brookline (MA) A","Shady Side (PA) A","Jesuit (LA) A","Trinity Christian (VA) A","University School (OH) A","Grand Junction (CO) A","Penn Manor (PA) A","John Adams (IN) B","Brentwood (TN) A","Waukee Northwest (IA) A","Westwood (MA) A","Fairport (NY) A","Strake Jesuit (TX) D","Del Norte (CA) B","Chapel Hill (NC) B","North Carolina Leadership (NC) A","Traverse City Central (MI) A","Olentangy Berlin (OH) A","Ocean Grove (CA) A","Montgomery Blair (MD) B","Niles Notre Dame (IL) A","Riverside (SC) A","Spring Valley (SC) A","St. Croix Prep (MN) A","Wayzata (MN) C","Hazen (AR) A","NCSSM-Morganton (NC) A","Lightridge (VA) B","Aurora (OH) A","Arab (AL) A","Lampeter-Strasburg (PA) A","Berwick (PA) A","Ottawa Hills (OH) A","Manheim Township (PA) A","Cedar Crest (PA) A","Kinkaid (TX) A","Innovation Academy (GA) C","Myers Park (NC) A","Bayless (MO) A","Niskayuna (NY) A","La Jolla (CA) A","Cy-Fair (TX) A","Greenwood (KY) A","Western Dubuque (IA) A","Pine View (FL) A","Greater Atlanta Christian (GA) A","Solanco (PA) A","Wallenpaupack (PA) A","Bellaire (TX) A","Fremd (IL) B","Chaska (MN) A","Saratoga (CA) B","Midtown Classical (FL) A","Rouse (TX) A","Memphis University School (TN) A","Ransom Everglades (FL) A","Park Hill (MO) A","Eastside (GA) A","Classical Academy (CO) B","Chattahoochee (GA) C","Cave Spring (VA) A","Eastside (SC) A","Springfield Central (MO) A","Chelsea (MI) A","Thomas Jefferson Science & Tech (VA) B","Solon (OH) B","LAMP (AL) A","Staley (MO) A","Chattanooga Arts and Sciences (TN) A","Springboro (OH) A","Darien (CT) B","Stillwater (OK) A","duPont Manual (KY) B","DeWitt (MI) A","Minnetonka (MN) D","Park Tudor (IN) B","Wilson (SC) A","St. Paul Academy (MN) A","Detroit Country Day (MI) A","Dorman (SC) A","Haynes Academy (LA) A","Copley (OH) B","Collierville (TN) B","Archbishop Mitty (CA) B","Mounds Park (MN) A","McLean (VA) B","Enloe (NC) B","Milton (FL) A","Portland (TN) A","Mexico (MO) A","Hewitt-Trussville (AL) A","Battle Ground (TN) A","University View (LA) A","Osage (MO) A","Mary Persons (GA) A","Lexington (MA) B","Dunbar (KY) A","Burnsville (MN) A","Jefferson City (MO) A","Springfield Central (MO) B","Ionia (MI) A","Kickapoo (MO) A","Hannibal (MO) A","Hudson (WI) A","Logan-Rogersville (MO) A","Maggie Walker Governor's School (VA) B","Ridgefield (WA) A","Elkhorn North (NE) A","Savannah (MO) A","BASIS Cedar Park (TX) A","Providence (NC) A","Dunbar (KY) B","Grand Junction (CO) B","Allen County-Scottsville (KY) A","Round Rock (TX) B","Park Tudor (IN) C","Carbondale (IL) A","Weld Central (CO) A","Glendale (MO) A","Armstrong (PA) A"];
 
-// ── POLL STATE ──
 let pollCurrentTab = 'points';
 let pollAllResponses = [];
 let pollCurrentResponseIdx = 0;
 let pollPointsMap = {};
 let pollMentionsMap = {};
 
-// ── FALLBACK SET ADJUSTMENTS (overwritten dynamically by Set Key + Adj) ──
 let SET_ADJUSTMENTS = [
   {set:'ORCUS',pg:0.0,ppb:3.058},
   {set:'MS-57',pg:0.2053,ppb:0.4884},
@@ -1832,7 +1819,6 @@ function rebuildSetAdjMap() {
 }
 rebuildSetAdjMap();
 
-// ── PREDICTOR MODEL WEIGHTS (autoupdating from Game Train Data Cols N & O) ──
 const DEFAULT_PRED_MODEL = {
   tu: {
     intercept: 1.55370903,
@@ -1859,7 +1845,6 @@ const DEFAULT_PRED_MODEL = {
 let PRED_MODEL = JSON.parse(JSON.stringify(DEFAULT_PRED_MODEL));
 const DEFAULT_STD_DEV = 126.73;
 
-// ── YEAR BACKENDS ──
 const CURRENT_SHEET_ID = "1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA";
 const PREVIOUS_PUBLISHED_ID = "2PACX-1vTka28WLhMKchQTATANnCeeZcN8f-_Sa8VtH7ldCC00xOjG9JeqtrpFZZ8k9lhuXHg2jkwMZnT_0a2s";
 
@@ -1876,12 +1861,21 @@ let previousWorkbookPromise = fetch(PREVIOUS_XLSX)
     if (!response.ok) throw new Error(`Previous-season workbook request failed (${response.status})`);
     return response.arrayBuffer();
   })
-  .then(buffer => XLSX.read(buffer, { type: 'array' }));
+  .then(buffer => {
+    if (typeof XLSX === 'undefined') throw new Error('XLSX library not loaded');
+    return XLSX.read(buffer, { type: 'array' });
+  })
+  .catch(err => {
+    console.warn('Previous-season workbook unavailable:', err);
+    return null;
+  });
 
 const previousSheetCache = new Map();
 
 async function loadPreviousWorkbook() {
-  return previousWorkbookPromise;
+  const wb = await previousWorkbookPromise;
+  if (!wb) throw new Error('Previous-season workbook could not be loaded');
+  return wb;
 }
 
 const PREVIOUS_SHEET = (sheetName) => `previous-sheet:${sheetName}`;
@@ -1935,7 +1929,6 @@ function loadRawGrid(source) {
   });
 }
 
-// Sheet names
 const LOCATION_SHEET_NAME = "Location Data";
 const OVERALL_SHEET_NAME = "Overall";
 const OVERALL_NAQT_SHEET_NAME = "Overall NAQT";
@@ -1993,7 +1986,6 @@ function getYearSSNCTSheetMap() {
   };
 }
 
-// ── CHAMPION TEAMS ──
 const CHAMP_TEAMS = ['Park Tudor (IN) A', 'Russell (KY) A', 'New Berlin (IL) A', "St. Mark's School of Texas Middle (TX) A", "Stevenson (IL) A", "Lexington (MA) A"];
 
 function isChampTeam(name) {
@@ -2017,7 +2009,6 @@ function getCircuitFullName(code) {
   return map[code] || code;
 }
 
-// Static fallback circuit data (updated dynamically from Accolades for current season)
 let hsCircuitData = [
   { rank: 1, circuit: 'IL', strength: 27.30 },{ rank: 2, circuit: 'TX', strength: 26.65 },
   { rank: 3, circuit: 'CA', strength: 23.52 },{ rank: 4, circuit: 'GA', strength: 23.16 },
@@ -2031,9 +2022,9 @@ let hsCircuitData = [
   { rank: 19, circuit: 'TN', strength: 16.57 },{ rank: 20, circuit: 'MI', strength: 16.53 },
   { rank: 21, circuit: 'FL', strength: 16.14 },{ rank: 22, circuit: 'OK', strength: 15.59 },
   { rank: 23, circuit: 'KY', strength: 15.29 },{ rank: 24, circuit: 'AB', strength: 13.75 },
-  { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 'CT', strength: 12.80 },
+  { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 12.80 },
   { rank: 27, circuit: 'ID', strength: 12.64 },{ rank: 28, circuit: 'NH', strength: 12.50 },
-  { rank: 29, circuit: 'SGP', strength: 12.35 },{ rank: 30, circuit: 12.24 },
+  { rank: 29, circuit: 'SGP', strength: 12.35 },{ rank: 30, circuit: 'AZ', strength: 12.24 },
   { rank: 31, circuit: 'SC', strength: 12.19 },{ rank: 32, circuit: 'NM', strength: 12.13 },
   { rank: 33, circuit: 'NV', strength: 12.11 },{ rank: 34, circuit: 'WV', strength: 11.83 },
   { rank: 35, circuit: 'CO', strength: 11.26 },{ rank: 36, circuit: 'NE', strength: 11.06 },
@@ -2061,7 +2052,7 @@ let msCircuitData = [
   { rank: 25, circuit: 'OH', strength: 8.52 },{ rank: 26, circuit: 'DC', strength: 8.41 },
   { rank: 27, circuit: 'SC', strength: 8.41 },{ rank: 28, circuit: 'DE', strength: 8.38 },
   { rank: 29, circuit: 'WI', strength: 8.21 },{ rank: 30, circuit: 'LA', strength: 8.13 },
-  { rank: 31, circuit: 'IA', strength: 8.08 },{ rank: 32, circuit: 7.25 },
+  { rank: 31, circuit: 'IA', strength: 8.08 },{ rank: 32, circuit: 'AZ', strength: 7.25 },
   { rank: 33, circuit: 'VT', strength: 7.06 },{ rank: 34, circuit: 'OR', strength: 6.85 },
   { rank: 35, circuit: 'AR', strength: 6.61 },{ rank: 36, circuit: 'RI', strength: 5.38 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
@@ -2123,11 +2114,16 @@ window.addEventListener('load', async function() {
   renderAdjTable();
   initCalcRows();
 
-  await Promise.all([
-    loadData(),
-    syncAccoladesAndStateRanks(),
-    syncToolsDataForYear()
-  ]);
+  document.getElementById('loading').classList.remove('hidden');
+  try {
+    await Promise.allSettled([
+      loadData(),
+      syncAccoladesAndStateRanks(),
+      syncToolsDataForYear()
+    ]);
+  } finally {
+    document.getElementById('loading').classList.add('hidden');
+  }
 });
 
 function createTileLayer(isDark) {
@@ -2146,9 +2142,10 @@ function loadCSV(url) {
       header: false,
       skipEmptyLines: true,
       complete: (results) => {
-        const headers = results.data[0];
-        const rows = results.data.slice(1);
-        const objects = rows.map(row => {
+        const rows = results.data || [];
+        if (!rows.length) return resolve([]);
+        const headers = rows[0];
+        const objects = rows.slice(1).map(row => {
           const obj = {};
           headers.forEach((h, i) => { obj[h] = row[i]; });
           return obj;
@@ -2160,7 +2157,6 @@ function loadCSV(url) {
   });
 }
 
-// ── #1 AUTO-UPDATING SET ADJUSTMENTS ("Set Key + Adj" cols A, C, D) ──
 async function syncSetAdjustmentsForYear() {
   const isPrevious = getYear() === '2025-2026';
   const primarySource = isPrevious ? PREVIOUS_SHEET(SET_ADJ_SHEET_NAME) : CURRENT_SHEET(SET_ADJ_SHEET_NAME);
@@ -2181,7 +2177,6 @@ async function syncSetAdjustmentsForYear() {
   const parsed = [];
   const seenSets = new Set();
 
-  // Start at row index 1 (row 2 in sheet) and iterate dynamically through all rows
   for (let r = 1; r < grid.length; r++) {
     const row = grid[r];
     if (!row) continue;
@@ -2209,9 +2204,7 @@ async function syncSetAdjustmentsForYear() {
   }
 }
 
-// ── #2 AUTO-UPDATING ACCOLADES & STATE RANKS ("Accolades", unbounded rows) ──
 async function syncAccoladesAndStateRanks() {
-  // Per requirement #4: #2 stays static as currently found in the website when 2025-2026 is selected
   if (getYear() === '2025-2026') {
     renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
     renderCircuitRankings(msCircuitData, 'msCircuitRankings');
@@ -2231,10 +2224,9 @@ async function syncAccoladesAndStateRanks() {
       const row = grid[r];
       if (!row) continue;
 
-      // HS State Ranks: Col A (0) = Rank, Col B (1) = State/Region, Col C (2) = Strength
       const hsRankRaw = String(row[0] ?? '').trim();
       const hsStateRaw = String(row[1] ?? '').trim();
-      const hsStrength = parseFloat(String(row[2] ?? '').trim());
+      const hsStrength = parseFloat(String(row[2] ?? '').replace(/,/g, '').trim());
       if (hsStateRaw && !isNaN(hsStrength)) {
         const parsedRank = parseInt(hsRankRaw, 10);
         newHS.push({
@@ -2244,10 +2236,9 @@ async function syncAccoladesAndStateRanks() {
         });
       }
 
-      // MS State Ranks: Col E (4) = Rank, Col F (5) = State/Region, Col G (6) = Strength
       const msRankRaw = String(row[4] ?? '').trim();
       const msStateRaw = String(row[5] ?? '').trim();
-      const msStrength = parseFloat(String(row[6] ?? '').trim());
+      const msStrength = parseFloat(String(row[6] ?? '').replace(/,/g, '').trim());
       if (msStateRaw && !isNaN(msStrength)) {
         const parsedRank = parseInt(msRankRaw, 10);
         newMS.push({
@@ -2257,7 +2248,6 @@ async function syncAccoladesAndStateRanks() {
         });
       }
 
-      // Accolades pairs: label in Col I (8), value in Col L (11) (with fallback to Col J/K if shifted)
       const accTitle = String(row[8] ?? '').trim();
       const accDetail = String(row[11] ?? row[10] ?? row[9] ?? '').trim();
       if (accTitle && accDetail) {
@@ -2285,7 +2275,6 @@ async function syncAccoladesAndStateRanks() {
   }
 }
 
-// ── #3 AUTO-UPDATING GAME PREDICTOR COEFFICIENTS ("Game Train Data" cols N & O) ──
 async function syncGameTrainDataForYear() {
   const isPrevious = getYear() === '2025-2026';
   const primarySource = isPrevious ? PREVIOUS_SHEET(GAME_TRAIN_SHEET_NAME) : CURRENT_SHEET(GAME_TRAIN_SHEET_NAME);
@@ -2310,13 +2299,12 @@ async function syncGameTrainDataForYear() {
     const row = grid[r];
     if (!row) continue;
 
-    const varName = String(row[13] ?? '').trim(); // Col N
-    const coeffVal = parseFloat(String(row[14] ?? '').trim()); // Col O
+    const varName = String(row[13] ?? '').trim();
+    const coeffVal = parseFloat(String(row[14] ?? '').trim());
     const lowerVar = varName.toLowerCase();
 
     if (!varName) continue;
 
-    // Detect section headers in Col N
     if (lowerVar.includes('tossups converted') || lowerVar.includes('tu conv')) {
       currentSection = 'tu';
       continue;
@@ -2360,7 +2348,7 @@ async function syncGameTrainDataForYear() {
 }
 
 async function syncToolsDataForYear() {
-  await Promise.all([
+  await Promise.allSettled([
     syncSetAdjustmentsForYear(),
     syncGameTrainDataForYear()
   ]);
@@ -2433,11 +2421,15 @@ function handleSetToggle() { refreshData(); }
 async function refreshData() {
   clearData();
   document.getElementById('loading').classList.remove('hidden');
-  await Promise.all([
-    loadData(),
-    syncAccoladesAndStateRanks(),
-    syncToolsDataForYear()
-  ]);
+  try {
+    await Promise.allSettled([
+      loadData(),
+      syncAccoladesAndStateRanks(),
+      syncToolsDataForYear()
+    ]);
+  } finally {
+    document.getElementById('loading').classList.add('hidden');
+  }
 }
 
 async function loadData() {
@@ -2451,6 +2443,12 @@ async function loadData() {
 
     const [locData, scoreData] = await Promise.all([ loadSource(locUrl), loadSource(overallUrl) ]);
     window._debug = scoreData;
+
+    if (!Array.isArray(scoreData) || !scoreData.length) {
+      document.getElementById('statsSummary').innerHTML = '<strong>0</strong> teams loaded';
+      return;
+    }
+
     const cleanedScoreData = scoreData.filter(row => {
       const firstVal = String(Object.values(row)[0] || '').trim();
       return firstVal !== '' && !isNaN(parseInt(firstVal));
@@ -2467,28 +2465,26 @@ async function loadData() {
       getYear() === '2025-2026'
     );
 
+    const firstRow = scoreData[0];
+    const keys = Object.keys(firstRow);
     let teamColumnName, rankColumnName, scoreColumnName, bestSetColumnName, bestTournColumnName;
 
     if (isOverallType) {
-      const firstRow = scoreData[0];
-      const keys = Object.keys(firstRow);
       rankColumnName = keys[0];
       teamColumnName = keys[1];
       scoreColumnName = keys[2];
       bestSetColumnName = keys[3];
       bestTournColumnName = keys[4];
     } else {
-      const firstRow = scoreData[0];
-      const keys = Object.keys(firstRow);
       rankColumnName = keys[0];
-      teamColumnName = keys[2];
-      scoreColumnName = keys[3];
-      bestSetColumnName = keys[4];
-      bestTournColumnName = keys[5];
+      teamColumnName = keys[2] || keys[1];
+      scoreColumnName = keys[3] || keys[2];
+      bestSetColumnName = keys[4] || keys[3];
+      bestTournColumnName = keys[5] || keys[4];
     }
 
     const locationMap = {};
-    for (const row of locData) {
+    for (const row of (locData || [])) {
       const name = (row["Team Name"] || row["Team"] || row["Name"] || '').trim();
       if (name) locationMap[name] = row;
     }
@@ -2519,7 +2515,7 @@ async function loadData() {
 
       const lat = parseFloat(teamRow["Latitude (N∘)"] || teamRow["Latitude"] || teamRow["Lat"]);
       const lon = parseFloat(teamRow["Longitude (W∘ or E∘)"] || teamRow["Longitude"] || teamRow["Lon"]);
-      const scoreVal = parseFloat(scoreRow[scoreColumnName]);
+      const scoreVal = parseFloat(String(scoreRow[scoreColumnName] ?? '').replace(/,/g, ''));
       const rankVal = scoreRow[rankColumnName] || '';
 
       if (isNaN(lat) || isNaN(lon) || isNaN(scoreVal)) continue;
@@ -2608,12 +2604,10 @@ async function loadData() {
     }
 
     document.getElementById('statsSummary').innerHTML = statsHTML;
-    document.getElementById('loading').classList.add('hidden');
     updateMapVisibility();
   } catch (err) {
     console.error('Error loading data:', err);
     document.getElementById('statsSummary').innerHTML = '<strong>Error loading data!</strong><br>Check console.';
-    document.getElementById('loading').classList.add('hidden');
   }
 }
 
@@ -2741,15 +2735,18 @@ function handleStateFilter() { updateMapVisibility(); }
 
 function renderCircuitRankings(data, targetId) {
   let tableHTML = `<table class="circuit-table"><thead><tr><th>#</th><th>Circuit</th><th style="text-align:right;">Strength</th></tr></thead><tbody>`;
-  data.forEach(row => {
-    tableHTML += `<tr><td>${row.rank}</td><td>${row.circuit}</td><td style="text-align:right;">${row.strength.toFixed(2)}</td></tr>`;
+  (data || []).forEach(row => {
+    if (!row) return;
+    const strengthNum = typeof row.strength === 'number' ? row.strength : parseFloat(row.strength);
+    const strengthText = (!isNaN(strengthNum)) ? strengthNum.toFixed(2) : '—';
+    tableHTML += `<tr><td>${row.rank ?? ''}</td><td>${row.circuit ?? ''}</td><td style="text-align:right;">${strengthText}</td></tr>`;
   });
   tableHTML += `</tbody></table>`;
   document.getElementById(targetId).innerHTML = tableHTML;
 }
 
 function renderAccolades(data, targetId) {
-  const listHTML = data.map(item => `<div class="accolade-item"><span class="accolade-title">${item.title}</span><span class="accolade-detail">${item.detail}</span></div>`).join('');
+  const listHTML = (data || []).map(item => `<div class="accolade-item"><span class="accolade-title">${item.title}</span><span class="accolade-detail">${item.detail}</span></div>`).join('');
   document.getElementById(targetId).innerHTML = listHTML;
 }
 
@@ -3155,7 +3152,6 @@ function removeCalcRow(id) {
   if (el) el.remove();
 }
 
-// #5 EXACT SCORE CALCULATOR FORMULA
 function calcTournamentScore(powers, tens, negs, ppb, tuh, medPPB, medPG, pgAdj, ppbAdj) {
   const safeTuh = tuh > 0 ? tuh : 20;
   const PG = (powers / safeTuh) * 20;
