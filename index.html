@@ -1730,11 +1730,15 @@
         <div style="display: flex; gap: 8px;">
           <div style="flex:1">
             <label style="font-size:9px; color:var(--text-muted);">Manual P/G Adj</label>
-            <input type="number" id="manualPGAdj" step="0.01" placeholder="0.00" oninput="runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
+            <input type="number" id="manualPGAdj" step="0.01" placeholder="0.00" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
           </div>
           <div style="flex:1">
             <label style="font-size:9px; color:var(--text-muted);">Manual PPB Adj</label>
-            <input type="number" id="manualPPBAdj" step="0.01" placeholder="0.00" oninput="runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
+            <input type="number" id="manualPPBAdj" step="0.01" placeholder="0.00" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-teal);font-size:12px;">
+          </div>
+          <div style="flex:1">
+            <label style="font-size:9px; color:var(--text-muted);">Std Dev (pts)</label>
+            <input type="number" id="predStdDev" step="0.01" min="0.01" value="126.73" oninput="if(document.getElementById('predOutput').style.display==='block') runPredictor()" style="width:100%;padding:5px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:4px;color:var(--accent-blue-lt);font-size:12px;">
           </div>
         </div>
       </div>
@@ -1771,7 +1775,7 @@
             <div class="pred-stat-row"><span class="pred-stat-key">PPB</span><span class="pred-stat-val" id="predT2PPB">—</span></div>
           </div>
         </div>
-        <p class="calc-note" style="margin-top:10px;">Scores based on 20 tossup game. Std dev: ±180 pts.</p>
+        <p class="calc-note" id="predStdDevNote" style="margin-top:10px;">Scores based on 20 tossup game. Std dev: ±126.73 pts.</p>
       </div>
     </div>
 
@@ -1826,8 +1830,8 @@ let pollCurrentResponseIdx = 0;
 let pollPointsMap = {};
 let pollMentionsMap = {};
 
-// ── SET ADJUSTMENTS ──
-const SET_ADJUSTMENTS = [
+// ── SET ADJUSTMENTS (Auto-updated from Google Sheets) ──
+const FALLBACK_SET_ADJUSTMENTS = [
   {set:'ORCUS',pg:0.0,ppb:3.058},
   {set:'MS-57',pg:0.2053,ppb:0.4884},
   {set:'MS-55',pg:0.2486,ppb:1.5619},
@@ -1859,36 +1863,46 @@ const SET_ADJUSTMENTS = [
   {set:'Scarlet Houseknight',pg:6.3282,ppb:11.575},
   {set:'ARCADIA V',pg:7.00512,ppb:12.84328},
 ];
-const SET_ADJ_MAP = {};
-SET_ADJUSTMENTS.forEach(s => { SET_ADJ_MAP[s.set] = s; });
+let SET_ADJUSTMENTS = [...FALLBACK_SET_ADJUSTMENTS];
+let SET_ADJ_MAP = {};
+function rebuildSetAdjMap() {
+  SET_ADJ_MAP = {};
+  SET_ADJUSTMENTS.forEach(s => { SET_ADJ_MAP[s.set] = s; });
+}
+rebuildSetAdjMap();
 
-// ── PREDICTOR COEFFICIENTS ──
-const PRED = {
-  tc_intercept: 1.3922363418580255,
-  tc_score: 0.241201197247839,
-  tc_opp: -0.0872276844382291,
-  tc_pg: -0.867729425092086,
-  pp_intercept: -0.0293806378952264,
-  pp_score: 0.0143678347509164,
-  pp_opp: 0.00654725549845519,
-  pp_pg: -0.112858278098772,
-  ppb_intercept: 2.40313062546175,
-  ppb_score: 0.273511336009789,
-  ppb_ppb: -1.20086916536567,
-  neg_intercept: 0.164278341775454,
-  neg_score: 0.0511965402559401,
-  STD_DEV: 180
+// ── PREDICTOR COEFFICIENTS (Auto-updated from Game Train Data cols N & O) ──
+const FALLBACK_PRED = {
+  tc_intercept: 1.55370903,
+  tc_score: 0.3098785768,
+  tc_opp: -0.1065890938,
+  tc_pg: -1.448889427,
+  pp_intercept: -0.01741133551,
+  pp_score: 0.007117831172,
+  pp_opp: -0.00022502194,
+  pp_pg: -0.05150718536,
+  ppb_intercept: 2.05109066,
+  ppb_score: 0.3835675344,
+  ppb_ppb: -1.136069682,
+  neg_intercept: 0.4636398436,
+  neg_score: 0.03492480815,
+  STD_DEV: 126.73
 };
+let PRED = { ...FALLBACK_PRED };
 
 // ── YEAR BACKENDS ──
-// 2026-2027 uses the existing live workbook and all of its current sheets.
-// 2025-2026 uses the published workbook supplied for the previous season.
-// The two workbooks intentionally use the same sheet format.
+// 2026-2027 uses the live workbook 1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA.
+// 2025-2026 uses workbook 1_nV_vpoiH3Onl0Ops8-vyfBbGorgni_rqMYZ3oasLwk for Set Key + Adj and Game Train Data,
+// and the published workbook for map/rankings sheets (with static fallback for Accolades & State Ranks).
 const CURRENT_SHEET_ID = "1ZiV-l0X4Hlvice0GX7CJZ5YGlXodMcdCNRGVanVzlaA";
+const PREVIOUS_SHEET_ID = "1_nV_vpoiH3Onl0Ops8-vyfBbGorgni_rqMYZ3oasLwk";
 const PREVIOUS_PUBLISHED_ID = "2PACX-1vTka28WLhMKchQTATANnCeeZcN8f-_Sa8VtH7ldCC00xOjG9JeqtrpFZZ8k9lhuXHg2jkwMZnT_0a2s";
 
-const CURRENT_SHEET = (sheetName) =>
-  `https://docs.google.com/spreadsheets/d/${CURRENT_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+const SHEET_BY_ID = (sheetId, sheetName) =>
+  `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+
+const CURRENT_SHEET = (sheetName) => SHEET_BY_ID(CURRENT_SHEET_ID, sheetName);
+const PREVIOUS_LIVE_SHEET = (sheetName) => SHEET_BY_ID(PREVIOUS_SHEET_ID, sheetName);
 
 const CURRENT_GID = (gid) =>
   `https://docs.google.com/spreadsheets/d/${CURRENT_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
@@ -2020,7 +2034,7 @@ function getCircuitFullName(code) {
     return map[code] || code;
 }
 
-const hsCircuitData = [
+const STATIC_HS_CIRCUIT_DATA = [
     { rank: 1, circuit: 'IL', strength: 27.30 },{ rank: 2, circuit: 'TX', strength: 26.65 },
     { rank: 3, circuit: 'CA', strength: 23.52 },{ rank: 4, circuit: 'GA', strength: 23.16 },
     { rank: 5, circuit: 'MA', strength: 21.77 },{ rank: 6, circuit: 'NC', strength: 20.60 },
@@ -2047,7 +2061,7 @@ const hsCircuitData = [
     { rank: 47, circuit: 'AR', strength: 8.91 },{ rank: 48, circuit: 'CHN', strength: 8.62 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
 
-const msCircuitData = [
+const STATIC_MS_CIRCUIT_DATA = [
     { rank: 1, circuit: 'TX', strength: 21.24 },{ rank: 2, circuit: 'CA', strength: 18.30 },
     { rank: 3, circuit: 'GA', strength: 17.40 },{ rank: 4, circuit: 'NY', strength: 12.72 },
     { rank: 5, circuit: 'NC', strength: 12.39 },{ rank: 6, circuit: 'NJ', strength: 12.34 },
@@ -2068,7 +2082,7 @@ const msCircuitData = [
     { rank: 35, circuit: 'AR', strength: 6.61 },{ rank: 36, circuit: 'RI', strength: 5.38 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
 
-const accoladesData = [
+const STATIC_ACCOLADES_DATA = [
     { title: "Best Team", detail: "Lexington (MA) A)" },
     { title: "Best Team on NAQT", detail: "Lexington (MA) A" },
     { title: "Best Team on mACF", detail: "Lexington (MA) A" },
@@ -2108,9 +2122,7 @@ window.addEventListener('load', function() {
   }).addTo(map);
   markerLayerGroup.addTo(map);
   loadData();
-  renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
-  renderCircuitRankings(msCircuitData, 'msCircuitRankings');
-  renderAccolades(accoladesData, 'accoladesList');
+  loadDynamicConfigs();
   map.on('popupopen', handlePopupOpen);
   map.on('popupclose', hideNearbyTeamsPanel);
   map.on('zoomend', function() { updateSizes(); });
@@ -2210,6 +2222,7 @@ function getOverallURL() {
 function handleYearChange() {
   const overlay = document.getElementById('champOverlay');
   if (overlay) overlay.classList.toggle('visible', getYear() === '2025-2026');
+  loadDynamicConfigs();
   refreshData();
 }
 
@@ -2842,6 +2855,7 @@ function populateSetDropdowns() {
   const sorted = [...SET_ADJUSTMENTS].sort((a,b) => b.pg - a.pg);
   ['calcSetName','predSetName'].forEach(id => {
     const sel = document.getElementById(id);
+    const prevVal = sel.value;
     sel.innerHTML = '<option value="">-- Select Set --</option>';
     sorted.forEach(s => {
       const opt = document.createElement('option');
@@ -2849,7 +2863,10 @@ function populateSetDropdowns() {
       opt.textContent = `${s.set} (P/G: ${s.pg.toFixed(2)})`;
       sel.appendChild(opt);
     });
+    if (prevVal && SET_ADJ_MAP[prevVal]) sel.value = prevVal;
   });
+  updateCalcSetAdj();
+  updatePredSetAdj();
 }
 
 function updateCalcSetAdj() {
@@ -3019,13 +3036,21 @@ function runPredictor() {
   const t1Name = document.getElementById('predTeam1').value.trim();
   const t2Name = document.getElementById('predTeam2').value.trim();
 
-  const t1 = allTeams.find(t => t.name === t1Name);
-  const t2 = allTeams.find(t => t.name === t2Name);
+  const ov1 = parseFloat(document.getElementById('predScore1')?.value);
+  const ov2 = parseFloat(document.getElementById('predScore2')?.value);
+  let t1 = allTeams.find(t => t.name === t1Name);
+  let t2 = allTeams.find(t => t.name === t2Name);
+
+  if (!t1 && !isNaN(ov1)) t1 = { name: t1Name || 'Team 1', score: ov1 };
+  if (!t2 && !isNaN(ov2)) t2 = { name: t2Name || 'Team 2', score: ov2 };
 
   if (!t1 || !t2) {
-    alert('Please select two valid teams.');
+    alert('Please select two valid teams or enter override scores.');
     return;
   }
+
+  const effT1 = { ...t1, score: !isNaN(ov1) ? ov1 : t1.score };
+  const effT2 = { ...t2, score: !isNaN(ov2) ? ov2 : t2.score };
 
   const setAdj = SET_ADJ_MAP[document.getElementById('predSetName').value] || { pg: 0, ppb: 0 };
   const mPG = document.getElementById('manualPGAdj')?.value;
@@ -3040,10 +3065,10 @@ function runPredictor() {
     const A = pgAdj;
     const B = ppbAdj;
 
-    const baseT = Math.max(0, 1.491272913 + (0.2202947311 * S) - (0.1031910543 * OS) - (0.61 * A));
-    const powerRate = Math.max(0, 0.08757114544 + (0.007425090211 * S) - (0.00092646838 * OS) - (0.019589528 * A));
-    const rawPPB = Math.min(30, Math.max(0, 2.106294749 + (0.3461580979 * S) - (1.227520587 * B)));
-    const rawNegs = Math.max(0, 0.08895207677 + (0.01620331944 * S));
+    const baseT = Math.max(0, PRED.tc_intercept + (PRED.tc_score * S) + (PRED.tc_opp * OS) + (PRED.tc_pg * A));
+    const powerRate = Math.max(0, PRED.pp_intercept + (PRED.pp_score * S) + (PRED.pp_opp * OS) + (PRED.pp_pg * A));
+    const rawPPB = Math.min(30, Math.max(0, PRED.ppb_intercept + (PRED.ppb_score * S) + (PRED.ppb_ppb * B)));
+    const rawNegs = Math.max(0, PRED.neg_intercept + (PRED.neg_score * S));
 
     return {
       rawPowers: baseT * powerRate,
@@ -3053,8 +3078,8 @@ function runPredictor() {
     };
   };
 
-  const b1 = getBackendData(t1, t2);
-  const b2 = getBackendData(t2, t1);
+  const b1 = getBackendData(effT1, effT2);
+  const b2 = getBackendData(effT2, effT1);
 
   const gameTotalTU = b1.rawPowers + b1.rawTens + b2.rawPowers + b2.rawTens;
   const gameScale = gameTotalTU > 20 ? (20 / gameTotalTU) : 1;
@@ -3086,7 +3111,10 @@ function runPredictor() {
   document.getElementById('predScoreDisplay').textContent = `${score1} — ${score2}`;
   document.getElementById('predWinnerName').textContent = score1 > score2 ? t1.name : (score2 > score1 ? t2.name : 'Tie');
 
-  const stdev = 180;
+  const stdInput = parseFloat(document.getElementById('predStdDev')?.value);
+  const stdev = (!isNaN(stdInput) && stdInput > 0) ? stdInput : PRED.STD_DEV;
+  const stdNoteEl = document.getElementById('predStdDevNote');
+  if (stdNoteEl) stdNoteEl.textContent = `Scores based on 20 tossup game. Std dev: ±${stdev} pts.`;
   const winProb1 = score1 > score2 ? normCDF(0, score2 - score1, stdev) : 1 - normCDF(0, score1 - score2, stdev);
 
   document.getElementById('predProbFill').style.width = (winProb1 * 100) + '%';
@@ -3317,6 +3345,185 @@ function renderPollBallot() {
             ${items}
         </div>`;
 }
+
+// ── AUTO-UPDATING SHEETS (Set Key + Adj, Accolades, Game Train Data) ──
+function fetchRawSheetRows(sheetId, sheetName) {
+  const url = SHEET_BY_ID(sheetId, sheetName);
+  return new Promise((resolve, reject) => {
+    Papa.parse(url, {
+      download: true,
+      header: false,
+      skipEmptyLines: false,
+      complete: (results) => resolve(results.data || []),
+      error: (err) => reject(err)
+    });
+  });
+}
+
+async function loadDynamicSetAdjustments(sheetId) {
+  try {
+    const rows = await fetchRawSheetRows(sheetId, 'Set Key + Adj');
+    const parsed = [];
+    // Skip header row (row 0); cols: A (0)=Set, C (2)=TU Adj (P/G), D (3)=Bonus Adj (PPB)
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i] || [];
+      const setName = String(r[0] || '').trim();
+      const pgVal = parseFloat(r[2]);
+      const ppbVal = parseFloat(r[3]);
+      if (!setName || isNaN(pgVal) || isNaN(ppbVal)) continue;
+      parsed.push({ set: setName, pg: pgVal, ppb: ppbVal });
+    }
+    if (parsed.length > 0) {
+      SET_ADJUSTMENTS = parsed;
+      rebuildSetAdjMap();
+      populateSetDropdowns();
+      renderAdjTable();
+    }
+  } catch (e) {
+    console.warn('Could not auto-update Set Key + Adj, keeping existing values:', e);
+  }
+}
+
+async function loadDynamicAccoladesAndStateRanks(isPreviousYear) {
+  if (isPreviousYear) {
+    renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
+    renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
+    renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
+    return;
+  }
+
+  try {
+    const rows = await fetchRawSheetRows(CURRENT_SHEET_ID, 'Accolades');
+    const hsList = [];
+    const msList = [];
+    const accList = [];
+
+    // Dynamically iterate through all rows without capping the number of states
+    // Cols A-C (0,1,2): HS State Ranks (Rank, State Code, Strength)
+    // Cols E-G (4,5,6): MS State Ranks (Rank, State Code, Strength)
+    // Col I (8): Alternating Title (even row index 0,2,4...) and Detail (odd row index 1,3,5...)
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i] || [];
+
+      const hsRank = parseInt(String(r[0] || '').trim(), 10);
+      const hsCode = String(r[1] || '').trim();
+      const hsStr = parseFloat(r[2]);
+      if (!isNaN(hsRank) && hsCode && !isNaN(hsStr) && hsStr > 0) {
+        hsList.push({
+          rank: hsRank,
+          circuit: getCircuitFullName(hsCode),
+          strength: hsStr
+        });
+      }
+
+      const msRank = parseInt(String(r[4] || '').trim(), 10);
+      const msCode = String(r[5] || '').trim();
+      const msStr = parseFloat(r[6]);
+      if (!isNaN(msRank) && msCode && !isNaN(msStr) && msStr > 0) {
+        msList.push({
+          rank: msRank,
+          circuit: getCircuitFullName(msCode),
+          strength: msStr
+        });
+      }
+    }
+
+    // Parse Accolades from Column I (index 8): Title on row 2k, Detail on row 2k+1
+    for (let i = 0; i + 1 < rows.length; i += 2) {
+      const title = String((rows[i] || [])[8] || '').trim();
+      const detail = String((rows[i + 1] || [])[8] || '').trim();
+      if (title && detail) {
+        accList.push({ title, detail });
+      }
+    }
+
+    if (hsList.length > 0) renderCircuitRankings(hsList, 'hsCircuitRankings');
+    else renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
+
+    if (msList.length > 0) renderCircuitRankings(msList, 'msCircuitRankings');
+    else renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
+
+    if (accList.length > 0) renderAccolades(accList, 'accoladesList');
+    else renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
+  } catch (e) {
+    console.warn('Could not auto-update Accolades / State Ranks, using static fallback:', e);
+    renderCircuitRankings(STATIC_HS_CIRCUIT_DATA, 'hsCircuitRankings');
+    renderCircuitRankings(STATIC_MS_CIRCUIT_DATA, 'msCircuitRankings');
+    renderAccolades(STATIC_ACCOLADES_DATA, 'accoladesList');
+  }
+}
+
+async function loadDynamicPredictorCoeffs(sheetId) {
+  try {
+    const rows = await fetchRawSheetRows(sheetId, 'Game Train Data');
+    let section = '';
+    const updated = { ...PRED };
+    let foundCount = 0;
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i] || [];
+      const label = String(r[13] || '').trim(); // Col N
+      const val = parseFloat(r[14]);             // Col O
+      if (!label) continue;
+
+      const low = label.toLowerCase();
+      if (low.includes('tossups converted')) {
+        section = 'tc';
+        continue;
+      } else if (low.includes('power percent')) {
+        section = 'pp';
+        continue;
+      } else if (low.includes('ppb algorithm')) {
+        section = 'ppb';
+        continue;
+      } else if (low.includes('negs algorithm')) {
+        section = 'neg';
+        continue;
+      }
+
+      if (isNaN(val)) continue;
+
+      if (section === 'tc') {
+        if (low.includes('intercept')) { updated.tc_intercept = val; foundCount++; }
+        else if (low.startsWith('score')) { updated.tc_score = val; foundCount++; }
+        else if (low.startsWith('opp')) { updated.tc_opp = val; foundCount++; }
+        else if (low.includes('p/g')) { updated.tc_pg = val; foundCount++; }
+      } else if (section === 'pp') {
+        if (low.includes('intercept')) { updated.pp_intercept = val; foundCount++; }
+        else if (low.startsWith('score')) { updated.pp_score = val; foundCount++; }
+        else if (low.startsWith('opp')) { updated.pp_opp = val; foundCount++; }
+        else if (low.includes('p/g')) { updated.pp_pg = val; foundCount++; }
+      } else if (section === 'ppb') {
+        if (low.includes('intercept')) { updated.ppb_intercept = val; foundCount++; }
+        else if (low.startsWith('score')) { updated.ppb_score = val; foundCount++; }
+        else if (low.includes('ppb')) { updated.ppb_ppb = val; foundCount++; }
+      } else if (section === 'neg') {
+        if (low.includes('intercept')) { updated.neg_intercept = val; foundCount++; }
+        else if (low.startsWith('score')) { updated.neg_score = val; foundCount++; }
+      }
+    }
+
+    if (foundCount >= 10) {
+      PRED = updated;
+      if (document.getElementById('predOutput')?.style.display === 'block') {
+        runPredictor();
+      }
+    }
+  } catch (e) {
+    console.warn('Could not auto-update Game Train Data coefficients, keeping existing values:', e);
+  }
+}
+
+async function loadDynamicConfigs() {
+  const isPrevious = getYear() === '2025-2026';
+  const targetSheetId = isPrevious ? PREVIOUS_SHEET_ID : CURRENT_SHEET_ID;
+  await Promise.all([
+    loadDynamicSetAdjustments(targetSheetId),
+    loadDynamicAccoladesAndStateRanks(isPrevious),
+    loadDynamicPredictorCoeffs(targetSheetId)
+  ]);
+}
+
 </script>
 </body>
 </html>
