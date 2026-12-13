@@ -2022,7 +2022,7 @@ let hsCircuitData = [
   { rank: 19, circuit: 'TN', strength: 16.57 },{ rank: 20, circuit: 'MI', strength: 16.53 },
   { rank: 21, circuit: 'FL', strength: 16.14 },{ rank: 22, circuit: 'OK', strength: 15.59 },
   { rank: 23, circuit: 'KY', strength: 15.29 },{ rank: 24, circuit: 'AB', strength: 13.75 },
-  { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 12.80 },
+  { rank: 25, circuit: 'DE', strength: 13.38 },{ rank: 26, circuit: 'CO', strength: 12.80 },
   { rank: 27, circuit: 'ID', strength: 12.64 },{ rank: 28, circuit: 'NH', strength: 12.50 },
   { rank: 29, circuit: 'SGP', strength: 12.35 },{ rank: 30, circuit: 'AZ', strength: 12.24 },
   { rank: 31, circuit: 'SC', strength: 12.19 },{ rank: 32, circuit: 'NM', strength: 12.13 },
@@ -2057,7 +2057,7 @@ let msCircuitData = [
   { rank: 35, circuit: 'AR', strength: 6.61 },{ rank: 36, circuit: 'RI', strength: 5.38 }
 ].map(c => ({...c, circuit: getCircuitFullName(c.circuit)}));
 
-let accoladesData = [
+const STATIC_2025_2026_ACCOLADES = [
   { title: "Best Team", detail: "Lexington (MA) A" },
   { title: "Best Team on NAQT", detail: "Lexington (MA) A" },
   { title: "Best Team on mACF", detail: "Lexington (MA) A" },
@@ -2075,6 +2075,8 @@ let accoladesData = [
   { title: "2026 SSNCT Traditional Public Schools Champion", detail: "Russell (KY) A" },
   { title: "2026 SSNCT Very Small Schools Champion", detail: "New Berlin (IL) A" },
 ];
+
+let accoladesData = [...STATIC_2025_2026_ACCOLADES];
 
 const CARTO_BASEMAP_API_KEY = 'cb1_3lcr_1_e55767427fca9f141f64fbd2';
 
@@ -2206,8 +2208,7 @@ async function syncSetAdjustmentsForYear() {
 
 async function syncAccoladesAndStateRanks() {
   if (getYear() === '2025-2026') {
-    renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
-    renderCircuitRankings(msCircuitData, 'msCircuitRankings');
+    accoladesData = [...STATIC_2025_2026_ACCOLADES];
     renderAccolades(accoladesData, 'accoladesList');
     return;
   }
@@ -2216,56 +2217,25 @@ async function syncAccoladesAndStateRanks() {
     const grid = await loadRawGrid(CURRENT_SHEET(ACCOLADES_SHEET_NAME));
     if (!Array.isArray(grid) || grid.length < 2) return;
 
-    const newHS = [];
-    const newMS = [];
-    const newAccolades = [];
-
-    for (let r = 1; r < grid.length; r++) {
+    // Extract non-empty entries from Column I (index 8), which pairs titles & details vertically
+    const colIEntries = [];
+    for (let r = 0; r < grid.length; r++) {
       const row = grid[r];
       if (!row) continue;
-
-      const hsRankRaw = String(row[0] ?? '').trim();
-      const hsStateRaw = String(row[1] ?? '').trim();
-      const hsStrength = parseFloat(String(row[2] ?? '').replace(/,/g, '').trim());
-      if (hsStateRaw && !isNaN(hsStrength)) {
-        const parsedRank = parseInt(hsRankRaw, 10);
-        newHS.push({
-          rank: !isNaN(parsedRank) ? parsedRank : newHS.length + 1,
-          circuit: getCircuitFullName(hsStateRaw),
-          strength: hsStrength
-        });
-      }
-
-      const msRankRaw = String(row[4] ?? '').trim();
-      const msStateRaw = String(row[5] ?? '').trim();
-      const msStrength = parseFloat(String(row[6] ?? '').replace(/,/g, '').trim());
-      if (msStateRaw && !isNaN(msStrength)) {
-        const parsedRank = parseInt(msRankRaw, 10);
-        newMS.push({
-          rank: !isNaN(parsedRank) ? parsedRank : newMS.length + 1,
-          circuit: getCircuitFullName(msStateRaw),
-          strength: msStrength
-        });
-      }
-
-      const accTitle = String(row[8] ?? '').trim();
-      const accDetail = String(row[11] ?? row[10] ?? row[9] ?? '').trim();
-      if (accTitle && accDetail) {
-        newAccolades.push({
-          title: accTitle,
-          detail: accDetail
-        });
+      const val = String(row[8] ?? '').trim();
+      if (val) {
+        colIEntries.push(val);
       }
     }
 
-    if (newHS.length > 0) {
-      hsCircuitData = newHS;
-      renderCircuitRankings(hsCircuitData, 'hsCircuitRankings');
+    const newAccolades = [];
+    for (let i = 0; i + 1 < colIEntries.length; i += 2) {
+      newAccolades.push({
+        title: colIEntries[i],
+        detail: colIEntries[i + 1]
+      });
     }
-    if (newMS.length > 0) {
-      msCircuitData = newMS;
-      renderCircuitRankings(msCircuitData, 'msCircuitRankings');
-    }
+
     if (newAccolades.length > 0) {
       accoladesData = newAccolades;
       renderAccolades(accoladesData, 'accoladesList');
